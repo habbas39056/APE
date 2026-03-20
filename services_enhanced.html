@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Arabian Pearl Engineering (PVT) LTD Services - Mechanical Fabrication, Piping, Boiler Works, Turbines, and Surface Treatment">
+    <title>Arabian Pearl Engineering (PVT) LTD | Our Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Primary Colors - Burgundy/Magenta */
+            --primary-color: #8B2F5C;
+            --primary-dark: #6B1E3F;
+            --secondary-color: #3D5A80;
+
+            /* Accent Color - Gold */
+            --accent-color: #FBC02D;
+
+            /* Text Colors */
+            --text-dark: #1e293b;
+            --text-light: #ffffff;
+            --text-muted: #64748b;
+
+            /* Background Colors */
+            --bg-light: #f8fafc;
+            --bg-off-white: #f1f5f9;
+
+            /* Border */
+            --border-color: #e2e8f0;
+
+            /* Spacing */
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        .text-accent {
+            color: var(--accent-color);
+        }
+
+        .text-light {
+            color: var(--text-light);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Layout Utilities */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .section {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        @media (min-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #f59e0b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--primary-color);
+        }
+
+        /* Header & Nav */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        /* Simple Page Header */
+        .page-header-simple {
+            background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(30, 41, 59, 0.6)), url('images/fabrication.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            padding: 8rem 0 4rem;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .page-header-simple h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-header-simple p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .service-block {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .service-block:last-child {
+            border-bottom: none;
+        }
+
+        .service-gallery img {
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: transform var(--transition-fast);
+        }
+
+        .service-gallery img:hover {
+            transform: scale(1.02);
+        }
+
+        .process-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .process-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .process-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #A0366C 0%, #8B2F5C 50%, #6B1E3F 100%);
+            color: var(--text-light);
+            padding-top: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-md);
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">APE</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html" class="active">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html" class="btn btn-primary">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header-simple">
+        <div class="container">
+            <h1>Our Services</h1>
+            <p style="color: white;">Comprehensive engineering solutions for your industrial needs.</p>
+        </div>
+    </section>
+
+    <!-- Service 1: Mechanical Fabrication & Erection -->
+    <section class="service-block container">
+        <div class="grid grid-2">
+            <div class="fade-up visible">
+                <h2 class="text-accent">⚙️ Mechanical Fabrication & Erection</h2>
+                <p style="font-size: 1.05rem; line-height: 1.8;">We provide comprehensive fabrication and erection
+                    services for heavy industrial structures, ensuring precision, durability, and compliance with
+                    international standards. Our state-of-the-art facilities and experienced team handle projects from
+                    concept to completion.</p>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">🔧 Core Capabilities:</h4>
+                <ul class="process-list">
+                    <li><strong>Structural Steel Fabrication:</strong> Custom fabrication of beams, columns, trusses,
+                        and frameworks</li>
+                    <li><strong>Equipment Mounting & Erection:</strong> Precision installation of heavy machinery and
+                        equipment</li>
+                    <li><strong>Heavy Lifting & Rigging:</strong> Certified rigging operations up to 500 tons</li>
+                    <li><strong>On-site Fabrication:</strong> Mobile fabrication units for remote locations</li>
+                    <li><strong>Welding Services:</strong> ASME, AWS certified welding (SMAW, GTAW, FCAW, SAW)</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">📦 Products & Equipment:</h4>
+                <ul class="process-list">
+                    <li>Pressure Vessels & Storage Tanks (up to 100m³)</li>
+                    <li>Structural Steel Platforms & Walkways</li>
+                    <li>Pipe Racks & Support Structures</li>
+                    <li>Conveyor Systems & Material Handling Equipment</li>
+                    <li>Custom Industrial Enclosures & Shelters</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">✅ Quality Standards:</h4>
+                <p style="margin-top: 0.5rem;">ISO 9001:2015, ASME Section VIII, AWS D1.1, API 650/620</p>
+
+                <a href="assets/documents/Company Profile compressed.pdf" class="btn btn-secondary"
+                    style="margin-top: 1.5rem; border-color: var(--primary-color); color: var(--primary-color);"
+                    download>📄 Download Technical Specifications</a>
+            </div>
+            <div class="fade-up visible">
+                <div class="grid grid-2 service-gallery">
+                    <img src="images/fabrication.png" alt="Steel Fabrication Workshop">
+                    <img src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?w=400"
+                        alt="Structural Steel Assembly">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400"
+                        alt="Heavy Equipment Erection">
+                    <img src="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=400"
+                        alt="Welding Operations">
+                </div>
+                <div
+                    style="background: white; padding: 1.5rem; border-radius: 0.5rem; margin-top: 1rem; box-shadow: var(--shadow-md);">
+                    <h5 style="color: var(--primary-color); margin-bottom: 1rem;">📊 Technical Specifications</h5>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Capacity:</strong> 500+ tons/month</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Max Plate Thickness:</strong> 100mm</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Workshop Area:</strong> 15,000 sq ft
+                    </p>
+                    <p style="font-size: 0.9rem;"><strong>Crane Capacity:</strong> Up to 50 tons</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service 2: Piping Works -->
+    <section class="service-block container" style="background-color: var(--bg-off-white);">
+        <div class="grid grid-2">
+            <div class="fade-up visible" style="order: 2;">
+                <h2 class="text-accent">🔩 Industrial Piping Systems</h2>
+                <p style="font-size: 1.05rem; line-height: 1.8;">Our piping division specializes in design, fabrication,
+                    installation, and testing of complex piping networks for power plants, petrochemical facilities, and
+                    industrial processes. We handle all materials and pressure classes with certified expertise.</p>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">🛠️ Materials & Expertise:</h4>
+                <ul class="process-list">
+                    <li><strong>Carbon Steel (CS):</strong> ASTM A106, A53, API 5L (Gr. B, X42, X52)</li>
+                    <li><strong>Stainless Steel (SS):</strong> 304, 304L, 316, 316L, 321, Duplex</li>
+                    <li><strong>Alloy Steel:</strong> P11, P22, P91 for high-temperature applications</li>
+                    <li><strong>GRP/FRP:</strong> Corrosion-resistant piping for chemical plants</li>
+                    <li><strong>HDPE/PP:</strong> Underground water & sewage systems</li>
+                    <li><strong>Ductile Iron:</strong> DI K9 for water distribution networks</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">⚡ Services Offered:</h4>
+                <ul class="process-list">
+                    <li>Piping Design & 3D Modeling (PDMS, AutoCAD)</li>
+                    <li>Spool Fabrication & Pre-fabrication</li>
+                    <li>Underground & Aboveground Installation</li>
+                    <li>Hydrostatic & Pneumatic Testing</li>
+                    <li>Hot & Cold Insulation</li>
+                    <li>Steam Tracing & Heat Tracing</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">📐 Pressure & Size Range:</h4>
+                <p style="margin-top: 0.5rem;">Size: ½" to 48" | Pressure: Up to ANSI 2500# | Temperature: -50°C to
+                    650°C</p>
+
+                <a href="assets/documents/Company Profile compressed.pdf" class="btn btn-secondary"
+                    style="margin-top: 1.5rem; border-color: var(--primary-color); color: var(--primary-color);"
+                    download>📄 Download Piping Capabilities</a>
+            </div>
+            <div class="fade-up visible" style="order: 1;">
+                <div class="grid grid-2 service-gallery">
+                    <img src="images/piping.png" alt="Industrial Piping Installation">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400"
+                        alt="Stainless Steel Piping">
+                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400" alt="Pipe Welding">
+                    <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=400"
+                        alt="Pressure Testing">
+                </div>
+                <div
+                    style="background: white; padding: 1.5rem; border-radius: 0.5rem; margin-top: 1rem; box-shadow: var(--shadow-md);">
+                    <h5 style="color: var(--primary-color); margin-bottom: 1rem;">🎯 Key Products</h5>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">• Process Piping Systems</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">• Steam Distribution Networks</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">• Cooling Water Systems</p>
+                    <p style="font-size: 0.9rem;">• Chemical Transfer Lines</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service 3: Boiler Works -->
+    <section class="service-block container">
+        <div class="grid grid-2">
+            <div class="fade-up visible">
+                <h2 class="text-accent">🔥 High Pressure Boiler Services</h2>
+                <p style="font-size: 1.05rem; line-height: 1.8;">Specialized engineering services for industrial boilers
+                    including installation, commissioning, maintenance, and complete overhauling. Our certified boiler
+                    technicians ensure safe, efficient, and compliant operations for all boiler types.</p>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">🏭 Boiler Types Serviced:</h4>
+                <ul class="process-list">
+                    <li><strong>Water Tube Boilers:</strong> Up to 500 TPH capacity</li>
+                    <li><strong>Fire Tube Boilers:</strong> Package & sectional boilers</li>
+                    <li><strong>HRSG (Heat Recovery Steam Generators):</strong> Combined cycle applications</li>
+                    <li><strong>Waste Heat Boilers:</strong> Industrial process integration</li>
+                    <li><strong>Fluidized Bed Boilers:</strong> CFB & BFB technology</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">🔧 Comprehensive Services:</h4>
+                <ul class="process-list">
+                    <li>Boiler Erection & Commissioning</li>
+                    <li>Tube Replacement (Economizer, Superheater, Evaporator)</li>
+                    <li>Pressure Part Repairs & Modifications</li>
+                    <li>Refractory Lining & Insulation</li>
+                    <li>Burner Installation & Tuning</li>
+                    <li>Annual Maintenance Contracts (AMC)</li>
+                    <li>Boiler Efficiency Optimization</li>
+                    <li>NDT Inspection & Hydro Testing</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">🛡️ Safety & Compliance:</h4>
+                <p style="margin-top: 0.5rem;">ASME Section I, IBR Compliance, Boiler Inspector Certified, NBIC
+                    Standards</p>
+
+                <a href="assets/documents/Company Profile compressed.pdf" class="btn btn-secondary"
+                    style="margin-top: 1.5rem; border-color: var(--primary-color); color: var(--primary-color);"
+                    download>📄 Download Boiler Service Portfolio</a>
+            </div>
+            <div class="fade-up visible">
+                <div class="grid grid-2 service-gallery">
+                    <img src="images/boiler.png" alt="Boiler Installation">
+                    <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=400"
+                        alt="Boiler Tube Replacement">
+                    <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=400"
+                        alt="Boiler Maintenance">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=400" alt="Boiler Testing">
+                </div>
+                <div
+                    style="background: white; padding: 1.5rem; border-radius: 0.5rem; margin-top: 1rem; box-shadow: var(--shadow-md);">
+                    <h5 style="color: var(--primary-color); margin-bottom: 1rem;">⚙️ Equipment & Tools</h5>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">• Hydraulic Tube Expanders</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">• Orbital Welding Machines</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">• NDT Equipment (UT, RT, PT)</p>
+                    <p style="font-size: 0.9rem;">• Hydro Test Pumps (up to 300 bar)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service 4: Turbines & Compressors -->
+    <section class="service-block container" style="background-color: var(--bg-off-white);">
+        <div class="grid grid-2">
+            <div class="fade-up visible" style="order: 2;">
+                <h2 class="text-accent">⚡ Turbines & Compressors Maintenance</h2>
+                <p style="font-size: 1.05rem; line-height: 1.8;">Expert maintenance, overhauling, and performance
+                    optimization services for gas turbines, steam turbines, and industrial compressors. Our specialized
+                    team ensures maximum efficiency, reliability, and extended equipment life.</p>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">🌀 Equipment Coverage:</h4>
+                <ul class="process-list">
+                    <li><strong>Gas Turbines:</strong> GE, Siemens, Mitsubishi (5-300 MW)</li>
+                    <li><strong>Steam Turbines:</strong> Condensing & Back-pressure types</li>
+                    <li><strong>Centrifugal Compressors:</strong> Multi-stage industrial compressors</li>
+                    <li><strong>Reciprocating Compressors:</strong> High-pressure gas compression</li>
+                    <li><strong>Screw Compressors:</strong> Oil-free & oil-injected types</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">🔧 Maintenance Services:</h4>
+                <ul class="process-list">
+                    <li>Major & Minor Overhauls</li>
+                    <li>Hot Gas Path Inspection & Repair</li>
+                    <li>Rotor Balancing & Alignment</li>
+                    <li>Blade Replacement & Refurbishment</li>
+                    <li>Bearing & Seal Replacement</li>
+                    <li>Vibration Analysis & Diagnostics</li>
+                    <li>Performance Testing & Optimization</li>
+                    <li>Condition Monitoring Systems</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">🎯 Specialized Capabilities:</h4>
+                <ul class="process-list">
+                    <li>Laser Alignment (up to 0.02mm accuracy)</li>
+                    <li>Dynamic Balancing (ISO 1940 G2.5)</li>
+                    <li>Metallurgical Analysis & Failure Investigation</li>
+                    <li>OEM Parts Sourcing & Reverse Engineering</li>
+                </ul>
+
+                <a href="assets/documents/Company Profile compressed.pdf" class="btn btn-secondary"
+                    style="margin-top: 1.5rem; border-color: var(--primary-color); color: var(--primary-color);"
+                    download>📄 Download Turbine Services Brochure</a>
+            </div>
+            <div class="fade-up visible" style="order: 1;">
+                <div class="grid grid-2 service-gallery">
+                    <img src="images/turbine.png" alt="Gas Turbine Maintenance">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400" alt="Turbine Rotor">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400"
+                        alt="Compressor Overhaul">
+                    <img src="https://images.unsplash.com/photo-1581092162384-8987c1d64718?w=400" alt="Alignment Work">
+                </div>
+                <div
+                    style="background: white; padding: 1.5rem; border-radius: 0.5rem; margin-top: 1rem; box-shadow: var(--shadow-md);">
+                    <h5 style="color: var(--primary-color); margin-bottom: 1rem;">📈 Performance Metrics</h5>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Efficiency Improvement:</strong> Up to
+                        15%</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Downtime Reduction:</strong> 30-40%</p>
+                    <p style="font-size: 0.9rem;"><strong>Equipment Life Extension:</strong> 5-10 years</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service 5: Sandblasting & Coating -->
+    <section class="service-block container">
+        <div class="grid grid-2">
+            <div class="fade-up visible">
+                <h2 class="text-accent">🎨 Surface Treatment & Protective Coatings</h2>
+                <p style="font-size: 1.05rem; line-height: 1.8;">Comprehensive surface preparation and coating solutions
+                    to protect industrial assets from corrosion, wear, and environmental degradation. We use advanced
+                    application techniques and premium coating systems for maximum durability.</p>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">🔨 Surface Preparation:</h4>
+                <ul class="process-list">
+                    <li><strong>Abrasive Blasting:</strong> SA 2.5, SA 3 standards (ISO 8501-1)</li>
+                    <li><strong>Shot Blasting:</strong> For large surface areas</li>
+                    <li><strong>Water Jetting:</strong> Ultra-high pressure (up to 40,000 PSI)</li>
+                    <li><strong>Chemical Cleaning:</strong> Degreasing & rust removal</li>
+                    <li><strong>Power Tool Cleaning:</strong> ST2, ST3 standards</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">🎨 Coating Systems:</h4>
+                <ul class="process-list">
+                    <li><strong>Epoxy Coatings:</strong> 2-pack epoxy for chemical resistance</li>
+                    <li><strong>Polyurethane:</strong> UV-resistant topcoats</li>
+                    <li><strong>Zinc-Rich Primers:</strong> Cathodic protection (IOZ, ESZ)</li>
+                    <li><strong>Heat-Resistant Coatings:</strong> Up to 600°C</li>
+                    <li><strong>Marine Coatings:</strong> Anti-corrosive & anti-fouling</li>
+                    <li><strong>Fireproof Coatings:</strong> Intumescent & cementitious</li>
+                    <li><strong>Powder Coating:</strong> Electrostatic application</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">🏗️ Application Areas:</h4>
+                <ul class="process-list">
+                    <li>Storage Tanks & Pressure Vessels</li>
+                    <li>Structural Steel & Bridges</li>
+                    <li>Pipelines & Piping Systems</li>
+                    <li>Industrial Equipment & Machinery</li>
+                    <li>Marine & Offshore Structures</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem; color: var(--primary-color);">✅ Quality Control:</h4>
+                <p style="margin-top: 0.5rem;">DFT Measurement, Adhesion Testing, Holiday Detection, Surface Profile
+                    Verification</p>
+
+                <a href="assets/documents/Company Profile compressed.pdf" class="btn btn-secondary"
+                    style="margin-top: 1.5rem; border-color: var(--primary-color); color: var(--primary-color);"
+                    download>📄 Download Coating Specifications</a>
+            </div>
+            <div class="fade-up visible">
+                <div class="grid grid-2 service-gallery">
+                    <img src="images/coating.png" alt="Sandblasting Operation">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=400"
+                        alt="Industrial Painting">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400"
+                        alt="Coating Application">
+                    <img src="https://images.unsplash.com/photo-1581092162384-8987c1d64718?w=400"
+                        alt="Quality Inspection">
+                </div>
+                <div
+                    style="background: white; padding: 1.5rem; border-radius: 0.5rem; margin-top: 1rem; box-shadow: var(--shadow-md);">
+                    <h5 style="color: var(--primary-color); margin-bottom: 1rem;">🛡️ Protection Guarantee</h5>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Warranty:</strong> Up to 10 years</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Corrosion Protection:</strong> C5-M
+                        category</p>
+                    <p style="font-size: 0.9rem;"><strong>Standards:</strong> ISO 12944, NACE, SSPC</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Services Section -->
+    <section class="section container" style="background-color: var(--bg-off-white);">
+        <h2 class="text-center" style="margin-bottom: 3rem;">Additional Engineering Services</h2>
+        <div class="grid grid-3">
+            <div class="fade-up visible"
+                style="background: white; padding: 2rem; border-radius: 0.5rem; box-shadow: var(--shadow-md);">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🔌 Electrical & Instrumentation</h3>
+                <ul class="process-list">
+                    <li>MV/LV Panel Installation</li>
+                    <li>Cable Tray & Conduit Systems</li>
+                    <li>Instrumentation Calibration</li>
+                    <li>DCS/PLC Integration</li>
+                    <li>Lighting & Grounding Systems</li>
+                </ul>
+            </div>
+            <div class="fade-up visible"
+                style="background: white; padding: 2rem; border-radius: 0.5rem; box-shadow: var(--shadow-md);">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🏗️ Civil & Structural Works</h3>
+                <ul class="process-list">
+                    <li>Foundation Design & Construction</li>
+                    <li>Concrete Structures</li>
+                    <li>Equipment Foundations</li>
+                    <li>Fireproofing & Insulation</li>
+                    <li>Road & Drainage Systems</li>
+                </ul>
+            </div>
+            <div class="fade-up visible"
+                style="background: white; padding: 2rem; border-radius: 0.5rem; box-shadow: var(--shadow-md);">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🔍 NDT & Inspection Services</h3>
+                <ul class="process-list">
+                    <li>Ultrasonic Testing (UT)</li>
+                    <li>Radiographic Testing (RT)</li>
+                    <li>Magnetic Particle Testing (MT)</li>
+                    <li>Dye Penetrant Testing (PT)</li>
+                    <li>Third-Party Inspection</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section container">
+        <h2 class="text-center" style="margin-bottom: 3rem;">Why Choose Arabian Pearl Engineering?</h2>
+        <div class="grid grid-2">
+            <div class="fade-up visible"
+                style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 2.5rem; border-radius: 0.5rem;">
+                <h3 style="color: var(--accent-color); margin-bottom: 1.5rem;">🏆 Our Competitive Advantages</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-color);">✓</span>
+                        <strong>ISO 45001:2018 Certified</strong> - Commitment to safety excellence
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-color);">✓</span>
+                        <strong>500+ Successful Projects</strong> - Proven track record
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-color);">✓</span>
+                        <strong>24/7 Emergency Response</strong> - Always available when you need us
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-color);">✓</span>
+                        <strong>Certified Workforce</strong> - ASME, AWS, NACE qualified technicians
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-color);">✓</span>
+                        <strong>State-of-the-Art Equipment</strong> - Latest technology & tools
+                    </li>
+                    <li style="padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-color);">✓</span>
+                        <strong>Competitive Pricing</strong> - Best value without compromising quality
+                    </li>
+                </ul>
+            </div>
+            <div class="fade-up visible"
+                style="background: var(--bg-off-white); padding: 2.5rem; border-radius: 0.5rem; border-left: 5px solid var(--accent-color);">
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">📞 Request a Quote</h3>
+                <p style="margin-bottom: 1.5rem; line-height: 1.8;">Get in touch with our technical team to discuss your
+                    project requirements. We provide free consultations and competitive quotations within 48 hours.</p>
+                <div style="margin-bottom: 1rem;">
+                    <strong style="color: var(--primary-color);">📧 Email:</strong> info@ape.org.pk, anas.raza@ape.org.pk
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong style="color: var(--primary-color);">📱 Phone:</strong> +92 705 2275729
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <strong style="color: var(--primary-color);">📍 Location:</strong> Kawish Crown Plaza,
+                    Shahrah-e-Faisal, Karachi
+                </div>
+                <a href="contact.html" class="btn btn-primary"
+                    style="width: 100%; text-align: center; display: block; padding: 1rem;">
+                    Get Free Consultation →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="text-accent">ARABIAN PEARL</h3>
+                    <p>Engineering (PVT) LTD</p>
+                    <p style="margin-top: 1rem; color: var(--text-muted);">
+                        Kawish Crown Plaza, Shahrah-e-Faisal<br>
+                        Karachi, Pakistan
+                    </p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li>Phone: +966 539138437, +92 3172129033</li>
+                        <li>Email: info@ape.org.pk, anas.raza@ape.org.pk</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Downloads</h4>
+                    <a href="assets/documents/Company Profile compressed.pdf" class="btn btn-secondary"
+                        style="font-size: 0.8rem;" download>Download Profile (PDF)</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Arabian Pearl Engineering (PVT) LTD. All Rights Reserved. Website Development by YoursTechHub
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Contact Arabian Pearl Engineering (PVT) LTD - Get in touch for inquiries, quotes, and career opportunities.">
+    <title>Arabian Pearl Engineering (PVT) LTD | Contact Us</title>
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        .text-accent {
+            color: var(--accent-color);
+        }
+
+        .text-light {
+            color: var(--text-light);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Layout Utilities */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .section {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        @media (min-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #f59e0b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--primary-color);
+        }
+
+        /* Header & Nav */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        /* Dropdown Menu */
+        .nav-item {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            max-height: 60vh;
+            overflow-y: auto;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 0.5rem;
+            padding: 0.5rem 0;
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            margin-top: 0.5rem;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            max-height: 60vh;
+            overflow-y: auto;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--bg-off-white);
+            color: var(--accent-color);
+            border-left-color: var(--accent-color);
+            padding-left: 1.75rem;
+        }
+
+        .hamburger {
+            display: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+        }
+
+        /* Simple Page Header */
+        .page-header-simple {
+            background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(30, 41, 59, 0.6)), url('images/header.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+
+        .page-header-simple h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-header-simple p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Service Cards */
+        .service-card {
+            height: 320px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .service-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: var(--shadow-lg);
+            border-radius: 1rem;
+        }
+
+        .service-card:hover .service-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .service-card-front,
+        .service-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-md);
+        }
+
+        .service-card-front {
+            background-color: #ffffff;
+            background-image: radial-gradient(circle at top right, rgba(251, 191, 36, 0.1), transparent 50%);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+        }
+
+        .service-card-front::after {
+            content: 'View Details';
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-card-front::after {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card-back {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            transform: rotateY(180deg);
+            border: 1px solid var(--primary-color);
+            border-radius: 1rem;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Journey Section (Wavy Timeline) */
+        .journey-section {
+            padding: 4rem 0;
+            overflow: hidden;
+            background-color: var(--bg-off-white);
+        }
+
+        .journey-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        /* The SVG Wave Background */
+        .journey-wave {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            transform: translateY(-50%);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 150' preserveAspectRatio='none'%3E%3Cpath d='M0,75 C200,150 300,150 500,75 C700,0 800,0 1000,75' fill='none' stroke='%230f172a' stroke-width='4' stroke-dasharray='10 5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .journey-items {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .journey-item {
+            position: relative;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Positioning Items based on Wave (Up/Down) */
+        .journey-item:nth-child(odd) {
+            margin-bottom: 120px;
+            /* Push up */
+        }
+
+        .journey-item:nth-child(even) {
+            margin-top: 120px;
+            /* Push down */
+        }
+
+        .journey-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 1rem;
+            box-shadow: var(--shadow-lg);
+            border: 4px solid var(--accent-color);
+            position: relative;
+            z-index: 2;
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .journey-item:hover .journey-icon-wrapper {
+            transform: scale(1.1);
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .journey-year {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .journey-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background: #fff;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        /* Connectors to the wave */
+        .journey-item::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 40px;
+            background: var(--border-color);
+            transform: translateX(-50%);
+            z-index: -1;
+        }
+
+        .journey-item:nth-child(odd)::after {
+            bottom: 60px;
+            /* Connect down to wave */
+        }
+
+        .journey-item:nth-child(even)::after {
+            top: 0px;
+            /* Connect up to wave */
+        }
+
+
+        /* Mobile Fallback (Vertical Timeline) */
+        @media (max-width: 768px) {
+            .journey-wave {
+                display: none;
+            }
+
+            .journey-items {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .journey-item:nth-child(odd),
+            .journey-item:nth-child(even) {
+                margin: 0;
+                display: flex;
+                align-items: center;
+                text-align: left;
+                gap: 1.5rem;
+            }
+
+            .journey-icon-wrapper {
+                margin: 0;
+                flex-shrink: 0;
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .journey-content-wrapper {
+                flex: 1;
+            }
+
+            .journey-item::after {
+                display: none;
+            }
+
+            /* Vertical Line */
+            .journey-items::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 30px;
+                /* Center of icon */
+                width: 2px;
+                background: var(--border-color);
+                z-index: 0;
+            }
+        }
+
+        /* Certificates Slider */
+        .certificates-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) 0;
+            scroll-snap-type: x mandatory;
+        }
+
+        .certificate-item {
+            flex: 0 0 300px;
+            scroll-snap-align: start;
+            border: 1px solid var(--border-color);
+            padding: var(--spacing-sm);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: transform var(--transition-fast);
+        }
+
+        .certificate-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Stats Counters */
+        .stats-section {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('images/stats.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            display: block;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Projects Grid */
+        .project-card {
+            position: relative;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 1.25rem 1.25rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 50%, transparent 100%);
+            color: var(--text-light);
+            transition: all var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+        }
+
+        .project-overlay .btn {
+            padding: 0.5rem 1.25rem;
+            font-size: 0.85rem;
+        }
+
+        .project-overlay h4 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+            color: #fff;
+        }
+
+        .project-overlay p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-md);
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90vh;
+            position: relative;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: var(--text-light);
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* Clients Section */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .client-item {
+            background: #fff;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            min-height: 180px;
+        }
+
+        .client-item:hover {
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            z-index: 1;
+            transform: scale(1.02);
+        }
+
+        .client-logo {
+            max-width: 100%;
+            max-height: 100px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .client-item:hover .client-logo {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        .client-name {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .client-detail {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .clients-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .clients-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #A0366C 0%, #8B2F5C 50%, #6B1E3F 100%);
+            color: var(--text-light);
+            padding-top: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-md);
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s ease-out;
+        }
+
+        .zoom-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Core Values Section */
+        .core-values-section {
+            background-color: var(--bg-light);
+            overflow: hidden;
+        }
+
+        .core-values-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .core-values-header h2 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 0;
+        }
+
+        .core-values-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            animation: spin-slow 10s linear infinite;
+        }
+
+        .core-values-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* The Central Circle */
+        .cv-circle-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            flex-shrink: 0;
+            margin: 2rem;
+        }
+
+        .cv-circle {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            background-color: #fff;
+        }
+
+        .cv-quadrant {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .cv-quadrant:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .cv-q1 {
+            top: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            /* Navy */
+            border-right: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        .cv-q2 {
+            top: 0;
+            right: 0;
+            background-color: #8b5cf6;
+            /* Purple/Violet */
+            border-left: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        .cv-q3 {
+            bottom: 0;
+            left: 0;
+            background-color: #ec4899;
+            /* Pink/Magenta */
+            border-right: 2px solid #fff;
+            border-top: 2px solid #fff;
+        }
+
+        .cv-q4 {
+            bottom: 0;
+            right: 0;
+            background-color: var(--secondary-color);
+            /* Slate */
+            border-left: 2px solid #fff;
+            border-top: 2px solid #fff;
+        }
+
+        .cv-center-hole {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-color: #fff;
+            border-radius: 50%;
+            z-index: 5;
+        }
+
+        /* Text Blocks */
+        .cv-text-block {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+        }
+
+        .cv-text-left {
+            text-align: right;
+        }
+
+        .cv-text-right {
+            text-align: left;
+        }
+
+        .cv-item {
+            margin-bottom: 3rem;
+        }
+
+        .cv-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .cv-item p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 768px) {
+            .core-values-container {
+                flex-direction: column;
+            }
+
+            .cv-text-left,
+            .cv-text-right {
+                text-align: center;
+            }
+
+            .cv-item {
+                margin-bottom: 2rem;
+            }
+
+            .cv-circle-wrapper {
+                order: -1;
+                margin: 1rem auto;
+            }
+        }
+
+        /* Simple Page Header */
+        .page-header-simple {
+            background: linear-gradient(rgba(139, 47, 92, 0.4), rgba(107, 30, 63, 0.4)), url('images/boiler.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+
+        .page-header-simple h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header-simple p {
+            font-size: 1.2rem;
+
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Core Values Section */
+        .core-values-section {
+            background-color: var(--bg-light);
+            overflow: hidden;
+        }
+
+        .core-values-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .core-values-header h2 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 0;
+        }
+
+        .core-values-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            animation: spin-slow 10s linear infinite;
+        }
+
+        .core-values-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* The Central Circle */
+        .cv-circle-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            flex-shrink: 0;
+            margin: 2rem;
+        }
+
+        .cv-circle {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            background-color: #fff;
+        }
+
+        .cv-quadrant {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .cv-quadrant:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .cv-q1 {
+            top: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            /* Navy */
+            border-right: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        .cv-q2 {
+            top: 0;
+            right: 0;
+            background-color: #8b5cf6;
+            /* Purple/Violet */
+            border-left: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        .cv-q3 {
+            bottom: 0;
+            left: 0;
+            background-color: #ec4899;
+            /* Pink/Magenta */
+            border-right: 2px solid #fff;
+            border-top: 2px solid #fff;
+        }
+
+        .cv-q4 {
+            bottom: 0;
+            right: 0;
+            background-color: var(--secondary-color);
+            /* Slate */
+            border-left: 2px solid #fff;
+            border-top: 2px solid #fff;
+        }
+
+        .cv-center-hole {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-color: #fff;
+            border-radius: 50%;
+            z-index: 5;
+        }
+
+        /* Text Blocks */
+        .cv-text-block {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+        }
+
+        .cv-text-left {
+            text-align: right;
+        }
+
+        .cv-text-right {
+            text-align: left;
+        }
+
+        .cv-item {
+            margin-bottom: 3rem;
+        }
+
+        .cv-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .cv-item p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 768px) {
+            .core-values-container {
+                flex-direction: column;
+            }
+
+            .cv-text-left,
+            .cv-text-right {
+                text-align: center;
+            }
+
+            .cv-item {
+                margin-bottom: 2rem;
+            }
+
+            .cv-circle-wrapper {
+                order: -1;
+                margin: 1rem auto;
+            }
+        }
+
+        /* Simple Page Header */
+        .page-header-simple {
+            background: linear-gradient(rgba(139, 47, 92, 0.4), rgba(107, 30, 63, 0.4)), url('images/boiler.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+
+        .page-header-simple h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header-simple p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Clients Section Separation */
+        .clients-section {
+            background-color: #fff;
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Client Slider Section */
+        .clients-slider-section {
+            padding: 4rem 0;
+            background-color: var(--bg-off-white);
+            overflow: hidden;
+        }
+
+        .client-slider-wrapper {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .client-slider-track {
+            display: flex;
+            gap: 3rem;
+            width: max-content;
+            animation: scroll-left 30s linear infinite;
+        }
+
+        .client-slider-track:hover {
+            animation-play-state: paused;
+        }
+
+        .client-slider-reverse {
+            animation: scroll-right 30s linear infinite;
+        }
+
+        .client-slide {
+            flex-shrink: 0;
+            width: 200px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .client-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .client-slide:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .client-slide:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* Keyframe Animations */
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-right {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .client-slider-track {
+                gap: 2rem;
+                animation-duration: 20s;
+            }
+
+            .client-slide {
+                width: 150px;
+                height: 75px;
+            }
+        }
+    </style>
+
+    <!-- Schema.org Organization JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "ARABIAN PEARL ENGINEERING (PVT) LTD",
+      "url": "https://www.arabianpearl.com/contact.html",
+      "logo": "assets/images/logo-placeholder.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+92-3172129033",
+        "contactType": "customer service",
+        "email": "info@ape.org.pk"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Kawish Crown Plaza, Shahrah-e-Faisal",
+        "addressLocality": "Karachi",
+        "addressCountry": "PK"
+      }
+    }
+    </script>
+    <style>
+        :root {
+            /* Primary Colors - Burgundy/Magenta */
+            --primary-color: #8B2F5C;
+            --primary-dark: #6B1E3F;
+            --secondary-color: #3D5A80;
+
+            /* Accent Color - Gold */
+            --accent-color: #FBC02D;
+
+            /* Text Colors */
+            --text-dark: #1e293b;
+            --text-light: #ffffff;
+            --text-muted: #64748b;
+
+            /* Background Colors */
+            --bg-light: #f8fafc;
+            --bg-off-white: #f1f5f9;
+
+            /* Border */
+            --border-color: #e2e8f0;
+
+            /* Spacing */
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        .contact-form {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.375rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .map-container {
+            height: 400px;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .qr-code {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .qr-code img {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><img src="assets/images/logo.jpeg" alt="APE Logo"
+                    style="height: 85px;"></a>
+            <button class="hamburger" aria-label="Toggle navigation">
+                &#9776;
+            </button>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <div class="nav-item">
+                    <a href="services.html">Services</a>
+                    <div class="dropdown-menu">
+                        <a href="fabrication.html">Mechanical Fabrication</a>
+                        <a href="piping.html">Industrial Piping</a>
+                        <a href="boiler.html">Boiler Services</a>
+                        <a href="turbines.html">Turbines & Compressors</a>
+                        <a href="coating.html">Surface Treatment</a>
+                        <a href="oil-gas-power-plant.html">Oil, Gas & Power Plant</a>
+                        <a href="manpower-supply.html">Manpower Supply</a>
+                        <a href="engineering-consultancy.html">Engineering Consultancy</a>
+                        <a href="inspection-testing.html">Inspection & Testing</a>
+                        <a href="lube-oil-hydraulic.html">Lube Oil & Hydraulic</a>
+                        <a href="cleaning-services.html">Cleaning Services</a>
+                        <a href="material-equipment-supply.html">Material & Equipment Supply</a>
+                        <a href="manufacturing-mechanical.html">Manufacturing Components</a>
+                        <a href="instrumentation-electrical.html">Instrumentation & Electrical</a>
+                        <a href="civil-construction.html">Civil Construction</a>
+                    </div>
+                </div>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html" class="active btn btn-primary">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <!-- Hero Section -->
+    <!-- Page Header -->
+    <section class="page-header-simple">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p style="color: white;">Get in touch with our team for inquiries, quotes, and career opportunities.</p>
+        </div>
+    </section>
+
+    <!-- Contact Info & Form -->
+    <section class="section container">
+        <div class="grid grid-2">
+            <div class="fade-up">
+                <h2 class="text-accent">Get in Touch</h2>
+                <p style="margin-bottom: 2rem;">Fill out the form below or reach us directly via phone or email.</p>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4>Head Office</h4>
+                    <p>Kawish Crown Plaza, Shahrah-e-Faisal<br>Karachi, Pakistan</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4>Contact Details</h4>
+                    <p><strong>Phone:</strong> +966 539138437, +92 3172129033</p>
+                    <p><strong>Email:</strong> info@ape.org.pk, anas.raza@ape.org.pk</p>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="qr-code">
+                        <img src="assets\QR CODES\call.png" alt="vCard QR">
+                        <p>Save Contact</p>
+                    </div>
+                    <div class="qr-code">
+                        <img src="assets\QR CODES\whatsapp (2).png" alt="WhatsApp QR">
+                        <p>WhatsApp</p>
+                    </div>
+                    <div class="qr-code">
+                        <img src="assets\QR CODES\location (1).png" alt="Location QR">
+                        <p>Location</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-up">
+                <form class="contact-form" action="#" method="POST">
+                    <!-- Developer Note: Connect this form to a backend service or email API -->
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company Name</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Required</label>
+                        <select id="service" name="service">
+                            <option value="">Select a Service</option>
+                            <option value="fabrication">Mechanical Fabrication</option>
+                            <option value="piping">Piping Works</option>
+                            <option value="boiler">Boiler Works</option>
+                            <option value="turbine">Turbines & Compressors</option>
+                            <option value="coating">Sandblasting & Coating</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section container fade-up">
+        <h2 class="text-center" style="margin-bottom: 2rem;">Our Location</h2>
+        <div class="map-container">
+            <!-- Placeholder for Google Maps Embed -->
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.336848768267!2d67.0732483150028!3d24.85249798405788!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33c1c4e090943%3A0x5c5e5e5e5e5e5e5e!2sKawish%20Crown%20Plaza!5e0!3m2!1sen!2s!4v1625000000000!5m2!1sen!2s"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- Careers Section -->
+    <section class="section" style="background-color: var(--bg-off-white);">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 2rem;">Join Our Team</h2>
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h3>Build Your Career with Us</h3>
+                    <p>We are always looking for talented individuals to join our growing team. If you are passionate
+                        about engineering and fabrication, we want to hear from you.</p>
+                    <h4 style="margin-top: 1.5rem;">Open Positions:</h4>
+                    <ul style="list-style: disc; padding-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Engineers (Mechanical/Civil)</li>
+                        <li>Technicians</li>
+                        <li>Welders (TIG/MIG/Arc)</li>
+                        <li>Pipe Fitters</li>
+                        <li>Safety Officers</li>
+                        <li>Fabricators</li>
+                    </ul>
+                </div>
+                <div class="fade-up">
+                    <form class="contact-form" action="#" method="POST" enctype="multipart/form-data">
+                        <h4 style="margin-bottom: 1rem;">Submit Your CV</h4>
+                        <div class="form-group">
+                            <label for="career-name">Full Name</label>
+                            <input type="text" id="career-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="career-email">Email Address</label>
+                            <input type="email" id="career-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="position">Position Applied For</label>
+                            <select id="position" name="position">
+                                <option value="engineer">Engineer</option>
+                                <option value="technician">Technician</option>
+                                <option value="welder">Welder</option>
+                                <option value="fitter">Pipe Fitter</option>
+                                <option value="safety">Safety Officer</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cv">Upload CV (PDF/Word)</label>
+                            <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="text-accent">ARABIAN PEARL</h3>
+                    <p>Engineering (PVT) LTD</p>
+                    <p style="margin-top: 1rem; color: var(--text-muted);">
+                        Kawish Crown Plaza, Shahrah-e-Faisal<br>
+                        Karachi, Pakistan
+                    </p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li>Phone: +966 539138437, +92 3172129033</li>
+                        <li>Email: info@ape.org.pk, anas.raza@ape.org.pk</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Downloads</h4>
+                    <a href="assets/documents/Company Profile compressed.pdf" class="btn btn-secondary"
+                        style="font-size: 0.8rem;" download>Download Profile (PDF)</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Arabian Pearl Engineering (PVT) LTD. All Rights Reserved. Website Development by
+                YoursTechHub
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

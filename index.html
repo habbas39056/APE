@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Arabian Pearl Engineering (PVT) LTD - Engineering, Fabrication & Turnkey EPC Services for Power Plants & Oil & Gas. ISO 45001:2018 Certified.">
+    <title>Arabian Pearl Engineering (PVT) LTD | Home</title>
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        .text-accent {
+            color: var(--accent-color);
+        }
+
+        .text-light {
+            color: var(--text-light);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Layout Utilities */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .section {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        @media (min-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #f59e0b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--primary-color);
+        }
+
+        /* Header & Nav */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        /* Dropdown Menu */
+        .nav-item {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            max-height: 60vh;
+            overflow-y: auto;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 0.5rem;
+            padding: 0.5rem 0;
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            margin-top: 0.5rem;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            max-height: 60vh;
+            overflow-y: auto;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--bg-off-white);
+            color: var(--accent-color);
+            border-left-color: var(--accent-color);
+            padding-left: 1.75rem;
+        }
+
+        .hamburger {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+        }
+
+        /* 3D Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary-color);
+            perspective: 1000px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: var(--text-light);
+            max-width: 800px;
+            padding: var(--spacing-md);
+            transform-style: preserve-3d;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            /* Dynamic Gradient */
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.75) 50%, rgba(15, 23, 42, 0.85) 100%), url('images/hero-banner.png');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            transform: translateZ(-50px) scale(2);
+            transition: transform 0.1s ease-out;
+        }
+
+        .hero h1 {
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h3 {
+            font-weight: 400;
+            color: var(--accent-color);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Service Cards */
+        .service-card {
+            height: 320px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .service-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: var(--shadow-lg);
+            border-radius: 1rem;
+        }
+
+        .service-card:hover .service-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .service-card-front,
+        .service-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-md);
+        }
+
+        .service-card-front {
+            background-color: #ffffff;
+            background-image: radial-gradient(circle at top right, rgba(251, 191, 36, 0.1), transparent 50%);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+        }
+
+        .service-card-front::after {
+            content: 'View Details';
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-card-front::after {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card-back {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            transform: rotateY(180deg);
+            border: 1px solid var(--primary-color);
+            border-radius: 1rem;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Journey Section (Wavy Timeline) */
+        .journey-section {
+            padding: 4rem 0;
+            overflow: hidden;
+            background-color: var(--bg-off-white);
+        }
+
+        .journey-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        /* The SVG Wave Background */
+        .journey-wave {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            transform: translateY(-50%);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 150' preserveAspectRatio='none'%3E%3Cpath d='M0,75 C200,150 300,150 500,75 C700,0 800,0 1000,75' fill='none' stroke='%230f172a' stroke-width='4' stroke-dasharray='10 5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .journey-items {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .journey-item {
+            position: relative;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Positioning Items based on Wave (Up/Down) */
+        .journey-item:nth-child(odd) {
+            margin-bottom: 120px;
+            /* Push up */
+        }
+
+        .journey-item:nth-child(even) {
+            margin-top: 120px;
+            /* Push down */
+        }
+
+        .journey-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 1rem;
+            box-shadow: var(--shadow-lg);
+            border: 4px solid var(--accent-color);
+            position: relative;
+            z-index: 2;
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .journey-item:hover .journey-icon-wrapper {
+            transform: scale(1.1);
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .journey-year {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .journey-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background: #fff;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        /* Connectors to the wave */
+        .journey-item::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 40px;
+            background: var(--border-color);
+            transform: translateX(-50%);
+            z-index: -1;
+        }
+
+        .journey-item:nth-child(odd)::after {
+            bottom: 60px;
+            /* Connect down to wave */
+        }
+
+        .journey-item:nth-child(even)::after {
+            top: 0px;
+            /* Connect up to wave */
+        }
+
+
+        /* Mobile Fallback (Vertical Timeline) */
+        @media (max-width: 768px) {
+            .journey-wave {
+                display: none;
+            }
+
+            .journey-items {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .journey-item:nth-child(odd),
+            .journey-item:nth-child(even) {
+                margin: 0;
+                display: flex;
+                align-items: center;
+                text-align: left;
+                gap: 1.5rem;
+            }
+
+            .journey-icon-wrapper {
+                margin: 0;
+                flex-shrink: 0;
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .journey-content-wrapper {
+                flex: 1;
+            }
+
+            .journey-item::after {
+                display: none;
+            }
+
+            /* Vertical Line */
+            .journey-items::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 30px;
+                /* Center of icon */
+                width: 2px;
+                background: var(--border-color);
+                z-index: 0;
+            }
+        }
+
+        /* Certificates Slider */
+        .certificates-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) 0;
+            scroll-snap-type: x mandatory;
+        }
+
+        .certificate-item {
+            flex: 0 0 300px;
+            scroll-snap-align: start;
+            border: 1px solid var(--border-color);
+            padding: var(--spacing-sm);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: transform var(--transition-fast);
+        }
+
+        .certificate-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Stats Counters */
+        .stats-section {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('images/stats.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            display: block;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Projects Grid */
+        .project-card {
+            position: relative;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2.5rem 1.5rem 1.5rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 50%, transparent 100%);
+            color: var(--text-light);
+            transition: all var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+        }
+
+        .project-overlay .btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .project-overlay h4 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .project-overlay p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-md);
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90vh;
+            position: relative;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: var(--text-light);
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* Clients Section */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .client-item {
+            background: #fff;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            min-height: 180px;
+        }
+
+        .client-item:hover {
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            z-index: 1;
+            transform: scale(1.02);
+        }
+
+        .client-logo {
+            max-width: 100%;
+            max-height: 100px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .client-item:hover .client-logo {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        .client-name {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .client-detail {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .clients-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .clients-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #A0366C 0%, #8B2F5C 50%, #6B1E3F 100%);
+            color: var(--text-light);
+            padding-top: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-md);
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s ease-out;
+        }
+
+        .zoom-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Core Values Section */
+        .core-values-section {
+            background-color: var(--bg-light);
+            overflow: hidden;
+        }
+
+        .core-values-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .core-values-header h2 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 0;
+        }
+
+        .core-values-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            animation: spin-slow 10s linear infinite;
+        }
+
+        .core-values-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* The Central Circle */
+        .cv-circle-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            flex-shrink: 0;
+            margin: 2rem;
+        }
+
+        .cv-circle {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            background-color: #fff;
+        }
+
+        .cv-quadrant {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .cv-quadrant:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .cv-q1 {
+            top: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            /* Navy */
+            border-right: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        .cv-q2 {
+            top: 0;
+            right: 0;
+            background-color: #8b5cf6;
+            /* Purple/Violet */
+            border-left: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        .cv-q3 {
+            bottom: 0;
+            left: 0;
+            background-color: #ec4899;
+            /* Pink/Magenta */
+            border-right: 2px solid #fff;
+            border-top: 2px solid #fff;
+        }
+
+        .cv-q4 {
+            bottom: 0;
+            right: 0;
+            background-color: var(--secondary-color);
+            /* Slate */
+            border-left: 2px solid #fff;
+            border-top: 2px solid #fff;
+        }
+
+        .cv-center-hole {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-color: #fff;
+            border-radius: 50%;
+            z-index: 5;
+        }
+
+        /* Text Blocks */
+        .cv-text-block {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+        }
+
+        .cv-text-left {
+            text-align: right;
+        }
+
+        .cv-text-right {
+            text-align: left;
+        }
+
+        .cv-item {
+            margin-bottom: 3rem;
+        }
+
+        .cv-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .cv-item p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 768px) {
+            .core-values-container {
+                flex-direction: column;
+            }
+
+            .cv-text-left,
+            .cv-text-right {
+                text-align: center;
+            }
+
+            .cv-item {
+                margin-bottom: 2rem;
+            }
+
+            .cv-circle-wrapper {
+                order: -1;
+                margin: 1rem auto;
+            }
+        }
+
+        /* Simple Page Header */
+        .page-header-simple {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+
+        .page-header-simple h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header-simple p {
+            font-size: 1.2rem;
+
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Core Values Section */
+        .core-values-section {
+            background-color: var(--bg-light);
+            overflow: hidden;
+        }
+
+        .core-values-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .core-values-header h2 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 0;
+        }
+
+        .core-values-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            animation: spin-slow 10s linear infinite;
+        }
+
+        .core-values-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* The Central Circle */
+        .cv-circle-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            flex-shrink: 0;
+            margin: 2rem;
+        }
+
+        .cv-circle {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            background-color: #fff;
+        }
+
+        .cv-quadrant {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .cv-quadrant:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .cv-q1 {
+            top: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            /* Navy */
+            border-right: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        .cv-q2 {
+            top: 0;
+            right: 0;
+            background-color: #8b5cf6;
+            /* Purple/Violet */
+            border-left: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        .cv-q3 {
+            bottom: 0;
+            left: 0;
+            background-color: #ec4899;
+            /* Pink/Magenta */
+            border-right: 2px solid #fff;
+            border-top: 2px solid #fff;
+        }
+
+        .cv-q4 {
+            bottom: 0;
+            right: 0;
+            background-color: var(--secondary-color);
+            /* Slate */
+            border-left: 2px solid #fff;
+            border-top: 2px solid #fff;
+        }
+
+        .cv-center-hole {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-color: #fff;
+            border-radius: 50%;
+            z-index: 5;
+        }
+
+        /* Text Blocks */
+        .cv-text-block {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+        }
+
+        .cv-text-left {
+            text-align: right;
+        }
+
+        .cv-text-right {
+            text-align: left;
+        }
+
+        .cv-item {
+            margin-bottom: 3rem;
+        }
+
+        .cv-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .cv-item p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 768px) {
+            .core-values-container {
+                flex-direction: column;
+            }
+
+            .cv-text-left,
+            .cv-text-right {
+                text-align: center;
+            }
+
+            .cv-item {
+                margin-bottom: 2rem;
+            }
+
+            .cv-circle-wrapper {
+                order: -1;
+                margin: 1rem auto;
+            }
+        }
+
+        /* Simple Page Header */
+        .page-header-simple {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+
+        .page-header-simple h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header-simple p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Clients Section Separation */
+        .clients-section {
+            background-color: #fff;
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Client Slider Section */
+        .clients-slider-section {
+            padding: 4rem 0;
+            background-color: var(--bg-off-white);
+            overflow: hidden;
+        }
+
+        .client-slider-wrapper {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .client-slider-track {
+            display: flex;
+            gap: 3rem;
+            width: max-content;
+            animation: scroll-left 30s linear infinite;
+        }
+
+        .client-slider-track:hover {
+            animation-play-state: paused;
+        }
+
+        .client-slider-reverse {
+            animation: scroll-right 30s linear infinite;
+        }
+
+        .client-slide {
+            flex-shrink: 0;
+            width: 200px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .client-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .client-slide:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .client-slide:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* Keyframe Animations */
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-right {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .client-slider-track {
+                gap: 2rem;
+                animation-duration: 20s;
+            }
+
+            .client-slide {
+                width: 150px;
+                height: 75px;
+            }
+        }
+
+        /* Areas of Operation Section */
+        .areas-of-operation-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+        }
+
+        .areas-title {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .areas-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #661e54;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .areas-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            color: #0d0e0f;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            align-items: stretch;
+        }
+
+        .area-card {
+            background: #fff;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .area-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .area-card-image {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .area-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .area-card:hover .area-card-image img {
+            transform: scale(1.1);
+        }
+
+        .area-card-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.2) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .area-card:hover .area-card-image::after {
+            opacity: 1;
+        }
+
+        .area-card-title {
+            padding: 1.5rem 1rem;
+            text-align: center;
+            background: #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .area-card-title h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #3d5a80;
+            margin: 0;
+            transition: color 0.3s ease;
+        }
+
+        .area-card:hover .area-card-title h3 {
+            color: #8B2F5C;
+        }
+
+        .area-card-title::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 4px;
+            background: #3d5a80;
+            transition: all 0.4s ease;
+            border-radius: 2px 2px 0 0;
+        }
+
+        .area-card:hover .area-card-title::before {
+            width: 100%;
+            background: linear-gradient(90deg, #8B2F5C 0%, #3d5a80 100%);
+        }
+
+        /* Stagger animation on page load */
+        .area-card {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .area-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .area-card:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .area-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .area-card:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+
+        .area-card:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        .area-card:nth-child(6) {
+            animation-delay: 0.35s;
+        }
+
+        .area-card:nth-child(7) {
+            animation-delay: 0.4s;
+        }
+
+        .area-card:nth-child(8) {
+            animation-delay: 0.45s;
+        }
+
+        .area-card:nth-child(9) {
+            animation-delay: 0.5s;
+        }
+
+        .area-card:nth-child(10) {
+            animation-delay: 0.55s;
+        }
+
+        .area-card:nth-child(11) {
+            animation-delay: 0.6s;
+        }
+
+        .area-card:nth-child(12) {
+            animation-delay: 0.65s;
+        }
+
+        .area-card:nth-child(13) {
+            animation-delay: 0.7s;
+        }
+
+        .area-card:nth-child(14) {
+            animation-delay: 0.75s;
+        }
+
+        .area-card:nth-child(15) {
+            animation-delay: 0.8s;
+        }
+
+        .area-card:nth-child(16) {
+            animation-delay: 0.85s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .areas-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .areas-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .areas-title h2 {
+                font-size: 2rem;
+            }
+
+            .area-card-image {
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .areas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .area-card-image {
+                height: 200px;
+            }
+        }
+    </style>
+
+    <style>
+        :root {
+            /* Primary Colors - Burgundy/Magenta */
+            --primary-color: #8B2F5C;
+            --primary-dark: #6B1E3F;
+            --secondary-color: #3D5A80;
+
+            /* Accent Color - Gold */
+            --accent-color: #FBC02D;
+
+            /* Text Colors */
+            --text-dark: #1e293b;
+            --text-light: #ffffff;
+            --text-muted: #64748b;
+
+            /* Background Colors */
+            --bg-light: #f8fafc;
+            --bg-off-white: #f1f5f9;
+
+            /* Border */
+            --border-color: #e2e8f0;
+
+            /* Spacing */
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+    </style>
+
+    <!-- Schema.org Organization JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "ARABIAN PEARL ENGINEERING (PVT) LTD",
+      "url": "https://www.arabianpearl.com",
+      "logo": "assets/images/logo-placeholder.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+92-3172129033",
+        "contactType": "customer service",
+        "email": "info@ape.org.pk"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Kawish Crown Plaza, Shahrah-e-Faisal",
+        "addressLocality": "Karachi",
+        "addressCountry": "PK"
+      },
+      "foundingDate": "2015",
+      "iso6523Code": "24925232880"
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><img src="assets/images/logo.jpeg" alt="APE Logo"
+                    style="height: 85px;"></a>
+            <button class="hamburger" aria-label="Toggle navigation">
+                &#9776;
+            </button>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About</a>
+                <div class="nav-item">
+                    <a href="services.html">Services</a>
+                    <div class="dropdown-menu">
+                        <a href="fabrication.html">Mechanical Fabrication</a>
+                        <a href="piping.html">Industrial Piping</a>
+                        <a href="boiler.html">Boiler Services</a>
+                        <a href="turbines.html">Turbines & Compressors</a>
+                        <a href="coating.html">Surface Treatment</a>
+                        <a href="oil-gas-power-plant.html">Oil, Gas & Power Plant</a>
+                        <a href="manpower-supply.html">Manpower Supply</a>
+                        <a href="engineering-consultancy.html">Engineering Consultancy</a>
+                        <a href="inspection-testing.html">Inspection & Testing</a>
+                        <a href="lube-oil-hydraulic.html">Lube Oil & Hydraulic</a>
+                        <a href="cleaning-services.html">Cleaning Services</a>
+                        <a href="material-equipment-supply.html">Material & Equipment Supply</a>
+                        <a href="manufacturing-mechanical.html">Manufacturing Components</a>
+                        <a href="instrumentation-electrical.html">Instrumentation & Electrical</a>
+                        <a href="civil-construction.html">Civil Construction</a>
+                    </div>
+                </div>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html" class="btn btn-primary">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 3D Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content fade-up">
+            <h1>Engineering, Fabrication & Turnkey EPC Services</h1>
+            <h3>Power Plants & Oil & Gas Solutions</h3>
+            <div style="margin-top: 2rem;">
+                <a href="services.html" class="btn btn-primary">View Our Services</a>
+                <a href="assets/documents/Company Profile compressed.pdf" class="btn btn-secondary" download>Download
+                    Profile (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Introduction -->
+    <section class="section container fade-up">
+        <div class="grid grid-2">
+            <div>
+                <h2 class="text-accent">Welcome to Arabian Pearl Engineering</h2>
+                <p>Arabian Pearl Engineering (Pvt.) Ltd. established in 2010, is a leading multidisciplinary engineering
+                    company specializing in industrial plant construction, installation, and maintenance across the
+                    Power, Oil & Gas, Petrochemical, and Infrastructure sectors. With more than a decade of proven
+                    excellence, APE has built a strong reputation for delivering end-to-end engineering solutions
+                    encompassing mechanical, electrical, instrumentation, and civil works.Our expertise includes the
+                    fabrication, erection, repair, commissioning, and maintenance of high-pressure boilers, industrial
+                    piping systems, and rotating equipment such as gas turbines, steam turbines, and compressors. core
+                </p>
+                <p style="margin-top: 1rem;">We specialize in mechanical fabrication, piping, boiler works, and
+                    heavy-duty turbine maintenance, ensuring quality and safety in every project.</p>
+            </div>
+            <div>
+                <!-- Placeholder for Office/Workshop Thumbnails -->
+                <img src="https://cdn.create.vista.com/api/media/small/20347599/stock-photo-oil-and-gas-refinery-illuminated-effect"
+                    alt="Workshop View" loading="lazy" style="border-radius: 0.5rem; box-shadow: var(--shadow-lg);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Services Grid -->
+    <section class="section" style="background-color: var(--bg-off-white);">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 3rem;">Our Expertise</h2>
+            <div class="grid grid-3">
+                <!-- Service 1 -->
+                <div class="service-card fade-up">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">&#9881;</div>
+                            <h3>Mechanical Fabrication</h3>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Mechanical Fabrication</h3>
+                            <p>Expert fabrication & erection services for industrial structures.</p>
+                            <a href="services.html" class="btn btn-secondary"
+                                style="margin-top: 1rem; font-size: 0.8rem;">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card fade-up">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">&#128295;</div>
+                            <h3>Piping Works</h3>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Piping Works</h3>
+                            <p>CS, SS, GRP, FRP, HDPE, Ductile Iron piping solutions.</p>
+                            <a href="services.html" class="btn btn-secondary"
+                                style="margin-top: 1rem; font-size: 0.8rem;">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card fade-up">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">&#128293;</div>
+                            <h3>Boiler Works</h3>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Boiler Works</h3>
+                            <p>High-pressure boiler installation and maintenance.</p>
+                            <a href="services.html" class="btn btn-secondary"
+                                style="margin-top: 1rem; font-size: 0.8rem;">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-card fade-up">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">&#9889;</div>
+                            <h3>Turbines & Compressors</h3>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Turbines & Compressors</h3>
+                            <p>Heavy duty turbine and gas compressor services.</p>
+                            <a href="services.html" class="btn btn-secondary"
+                                style="margin-top: 1rem; font-size: 0.8rem;">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Service 5 -->
+                <div class="service-card fade-up">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">&#128679;</div>
+                            <h3>Sandblasting & Coating</h3>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Sandblasting & Coating</h3>
+                            <p>Industrial painting, coating, and surface preparation.</p>
+                            <a href="services.html" class="btn btn-secondary"
+                                style="margin-top: 1rem; font-size: 0.8rem;">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Service 6 -->
+                <div class="service-card fade-up">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">&#128203;</div>
+                            <h3>Commissioning</h3>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Commissioning</h3>
+                            <p>Maintenance, repair, and commissioning services.</p>
+                            <a href="services.html" class="btn btn-secondary"
+                                style="margin-top: 1rem; font-size: 0.8rem;">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Areas of Operation Section -->
+    <section class="areas-of-operation-section">
+        <div class="container">
+            <div class="areas-title">
+                <h2>OUR SERVICES</h2>
+            </div>
+            <p class="areas-subtitle">APE is a Leading Player in the Arena of Energy, Industrial Solutions &
+                Infrastructure</p>
+
+            <div class="areas-grid">
+                <!-- Row 1 -->
+                <div class="area-card" onclick="window.location.href='fabrication.html'">
+                    <div class="area-card-image">
+                        <img src="assets/images/services%20image/services%20-%20mechanical%20fabrication.jpg.jpeg"
+                            alt="Mechanical Fabrication" loading="lazy">
+                    </div>
+                    <div class="area-card-title">
+                        <h3>Mechanical Fabrication</h3>
+                    </div>
+                </div>
+
+                <div class="area-card" onclick="window.location.href='piping.html'">
+                    <div class="area-card-image">
+                        <img src="assets/images/services%20image/services%20-%20industrial%20piping.jpg.jpeg"
+                            alt="Industrial Piping" loading="lazy">
+                    </div>
+                    <div class="area-card-title">
+                        <h3>Industrial Piping</h3>
+                    </div>
+                </div>
+
+                <div class="area-card" onclick="window.location.href='boiler.html'">
+                    <div class="area-card-image">
+                        <img src="assets/images/services%20image/services%20-%20-%20boiler%20services.jpg.jpeg"
+                            alt="Boiler Installation" loading="lazy">
+                    </div>
+                    <div class="area-card-title">
+                        <h3>Boiler Services</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="services.html" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">View All
+                    Services</a>
+            </div>
+        </div>
+    </section>
+    <!-- Core Values Section -->
+    <section class="section core-values-section">
+        <div class="container">
+            <div class="core-values-header fade-up">
+                <h2>CORE VALUES</h2>
+                <div class="core-values-icon">&#9883;</div> <!-- Atom Symbol -->
+            </div>
+
+            <div class="core-values-container">
+                <!-- Left Column Text -->
+                <div class="cv-text-block cv-text-left">
+                    <div class="cv-item fade-in-left">
+                        <h3>Customer Commitment</h3>
+                        <p>We build trust by delivering consistent performance, reliability, and superior service
+                            quality.</p>
+                    </div>
+                    <div class="cv-item fade-in-left">
+                        <h3>Safety & Sustainability</h3>
+                        <p>We prioritize the safety of our people and the environment in all operations, promoting
+                            sustainable engineering practice.</p>
+                    </div>
+                </div>
+
+                <!-- Center Graphic -->
+                <div class="cv-circle-wrapper zoom-in">
+                    <div class="cv-circle">
+                        <div class="cv-quadrant cv-q1">
+                            <span>&#129309;</span> <!-- Handshake/Commitment -->
+                        </div>
+                        <div class="cv-quadrant cv-q2">
+                            <span>&#128161;</span> <!-- Lightbulb/Innovation -->
+                        </div>
+                        <div class="cv-quadrant cv-q3">
+                            <span>&#128737;</span> <!-- Shield/Safety -->
+                        </div>
+                        <div class="cv-quadrant cv-q4">
+                            <span>&#9878;</span> <!-- Scales/Integrity -->
+                        </div>
+                        <div class="cv-center-hole"></div>
+                    </div>
+                </div>
+
+                <!-- Right Column Text -->
+                <div class="cv-text-block cv-text-right">
+                    <div class="cv-item fade-in-right">
+                        <h3>Integrity & Ethics</h3>
+                        <p>We uphold transparency, honesty, and fairness in every business dealing.</p>
+                    </div>
+                    <div class="cv-item fade-in-right">
+                        <h3>Innovation & Excellence</h3>
+                        <p>We continuously invest in new technologies and creative solutions to improve efficiency and
+                            quality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section stats-section">
+        <div class="container grid grid-4">
+            <div class="stat-item fade-up">
+                <span class="stat-number" data-target="10">0</span>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item fade-up">
+                <span class="stat-number" data-target="50">0</span>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat-item fade-up">
+                <span class="stat-number" data-target="150">0</span>
+                <p>Workforce Size</p>
+            </div>
+            <div class="stat-item fade-up">
+                <span class="stat-number" data-target="3">0</span>
+                <p>Countries Served</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Slider -->
+    <section class="section container">
+        <h2 class="text-center">Certifications & Registrations</h2>
+        <div class="certificates-slider fade-up">
+            <!-- 1. ISO 45001 Certificate -->
+            <div class="certificate-item">
+                <img src="assets/images/certificates/iso-45001.jpg" alt="ISO 45001:2018 Certified" data-lightbox>
+                <p class="text-center" style="margin-top: 0.5rem; font-weight: bold;">ISO 45001:2018</p>
+            </div>
+            <!-- 2. PEC Registration -->
+            <div class="certificate-item">
+                <img src="assets/images/certificates/pec-registration.jpg"
+                    alt="Pakistan Engineering Council Registration" data-lightbox>
+                <p class="text-center" style="margin-top: 0.5rem; font-weight: bold;">PEC Registration</p>
+            </div>
+            <!-- 3. Company Registration (CR) -->
+            <div class="certificate-item">
+                <img src="assets/images/certificates/company-registration.jpg" alt="Company Registration Certificate"
+                    data-lightbox>
+                <p class="text-center" style="margin-top: 0.5rem; font-weight: bold;">Company Registration</p>
+            </div>
+            <!-- 4. FBR/Tax Certificate -->
+            <div class="certificate-item">
+                <img src="assets/images/certificates/fbr-certificate.jpg" alt="FBR Certificate" data-lightbox>
+                <p class="text-center" style="margin-top: 0.5rem; font-weight: bold;">FBR Certificate</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="section" style="background-color: var(--bg-off-white);">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 2rem;">Featured Projects</h2>
+            <div class="grid grid-3">
+                <div class="project-card fade-up">
+                    <img src="assets/images/services%20image/home%20-%20power%20plant%20pipping.jpg.jpeg"
+                        alt="Power Plant Piping" loading="lazy">
+                    <div class="project-overlay">
+                        <h4>Power Plant Piping</h4>
+                        <p>Client: Confidential</p>
+                        <a href="industrial-piping-network.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                <div class="project-card fade-up">
+                    <img src="assets/images/services%20image/home%20-%20boiler%20installation.jpg.jpeg"
+                        alt="Boiler Installation" loading="lazy">
+                    <div class="project-overlay">
+                        <h4>Boiler Installation</h4>
+                        <p>Client: Confidential</p>
+                        <a href="boiler-tube-replacement.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                <div class="project-card fade-up">
+                    <img src="assets/images/services%20image/home%20-%20turbine%20maintanence.jpg.jpeg"
+                        alt="Turbine Maintenance" loading="lazy">
+                    <div class="project-overlay">
+                        <h4>Turbine Maintenance</h4>
+                        <p>Client: Confidential</p>
+                        <a href="gas-turbine-overhaul.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 2rem;">
+                <a href="projects.html" class="btn btn-primary">View All Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Clients Slider Section -->
+    <section class="clients-slider-section">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 3rem;">Our Valued Clients</h2>
+        </div>
+
+        <!-- First Row - Scrolling Left to Right -->
+        <div class="client-slider-wrapper">
+            <div class="client-slider-track">
+                <!-- First Set -->
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.NNN7FNR2CKg6exTYM1xWygHaEH?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="K-Electric 1200 MW BQPS-I" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.NNN7FNR2CKg6exTYM1xWygHaEH?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="K-Electric 560 MW BQPS-II" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.NNN7FNR2CKg6exTYM1xWygHaEH?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="K-Electric 247 MW CCP Korangi" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://www.bing.com/th/id/OIP.GSYjm6cXe3ja-AgmzI0OSAHaFG?w=245&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+                        alt="GE Oil & Gas" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.gIVS3iIKItws_U-JVTYfIgHaEK?w=300&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="ENGIE" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://www.bing.com/th/id/OIP.hi5SdMDlJ_x6hlarqmkV1wHaBb?w=197&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+                        alt="Engro Polymer & Chemicals" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://www.bing.com/th/id/OIP.c79O_FmX7XjE34XLKkva5gAAAA?w=160&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+                        alt="FPCL Power Company Limited" loading="lazy">
+                </div>
+                <!-- Duplicate Set for Infinite Loop -->
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.NNN7FNR2CKg6exTYM1xWygHaEH?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="K-Electric 1200 MW BQPS-I" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.NNN7FNR2CKg6exTYM1xWygHaEH?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="K-Electric 560 MW BQPS-II" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.NNN7FNR2CKg6exTYM1xWygHaEH?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="K-Electric 247 MW CCP Korangi" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://www.bing.com/th/id/OIP.GSYjm6cXe3ja-AgmzI0OSAHaFG?w=245&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+                        alt="GE Oil & Gas" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.gIVS3iIKItws_U-JVTYfIgHaEK?w=300&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="ENGIE" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://www.bing.com/th/id/OIP.hi5SdMDlJ_x6hlarqmkV1wHaBb?w=197&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+                        alt="Engro Polymer & Chemicals" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://www.bing.com/th/id/OIP.c79O_FmX7XjE34XLKkva5gAAAA?w=160&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+                        alt="FPCL Power Company Limited" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Row - Scrolling Right to Left -->
+        <div class="client-slider-wrapper" style="margin-top: 2rem;">
+            <div class="client-slider-track client-slider-reverse">
+                <!-- First Set -->
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.NNN7FNR2CKg6exTYM1xWygHaEH?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="K-Electric 1200 MW BQPS-I" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.NNN7FNR2CKg6exTYM1xWygHaEH?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="K-Electric 560 MW BQPS-II" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.NNN7FNR2CKg6exTYM1xWygHaEH?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="K-Electric 247 MW CCP Korangi" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://www.bing.com/th/id/OIP.GSYjm6cXe3ja-AgmzI0OSAHaFG?w=245&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+                        alt="GE Oil & Gas" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.gIVS3iIKItws_U-JVTYfIgHaEK?w=300&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="ENGIE" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://www.bing.com/th/id/OIP.hi5SdMDlJ_x6hlarqmkV1wHaBb?w=197&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+                        alt="Engro Polymer & Chemicals" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://www.bing.com/th/id/OIP.c79O_FmX7XjE34XLKkva5gAAAA?w=160&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+                        alt="FPCL Power Company Limited" loading="lazy">
+                </div>
+                <!-- Duplicate Set for Infinite Loop -->
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.NNN7FNR2CKg6exTYM1xWygHaEH?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="K-Electric 1200 MW BQPS-I" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.NNN7FNR2CKg6exTYM1xWygHaEH?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="K-Electric 560 MW BQPS-II" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.NNN7FNR2CKg6exTYM1xWygHaEH?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="K-Electric 247 MW CCP Korangi" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://www.bing.com/th/id/OIP.GSYjm6cXe3ja-AgmzI0OSAHaFG?w=245&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+                        alt="GE Oil & Gas" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://th.bing.com/th/id/OIP.gIVS3iIKItws_U-JVTYfIgHaEK?w=300&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                        alt="ENGIE" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://www.bing.com/th/id/OIP.hi5SdMDlJ_x6hlarqmkV1wHaBb?w=197&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+                        alt="Engro Polymer & Chemicals" loading="lazy">
+                </div>
+                <div class="client-slide">
+                    <img src="https://www.bing.com/th/id/OIP.c79O_FmX7XjE34XLKkva5gAAAA?w=160&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2"
+                        alt="FPCL Power Company Limited" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section"
+        style="background-color: var(--primary-color); color: var(--text-light); text-align: center;">
+        <div class="container fade-up">
+            <h2>Need Engineering, Fabrication or Turnkey EPC Support?</h2>
+            <p style="margin-bottom: 2rem;">Contact us today for a quote or consultation.</p>
+            <a href="contact.html" class="btn btn-primary">Contact Us</a>
+            <a href="contact.html" class="btn btn-secondary">Request Quote</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="text-accent">ARABIAN PEARL</h3>
+                    <p>Engineering (PVT) LTD</p>
+                    <p style="margin-top: 1rem; color: var(--text-muted);">
+                        Kawish Crown Plaza, Shahrah-e-Faisal<br>
+                        Karachi, Pakistan
+                    </p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li>Phone: +966 539138437, +92 3172129033</li>
+                        <li>Email: info@ape.org.pk, anas.raza@ape.org.pk</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Downloads</h4>
+                    <a href="assets/documents/Company Profile compressed.pdf" class="btn btn-secondary"
+                        style="font-size: 0.8rem;" download>Download Profile (PDF)</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Arabian Pearl Engineering (PVT) LTD. All Rights Reserved. Website Development by
+                YoursTechHub
+            </div>
+        </div>
+    </footer>
+    <!-- Lightbox -->
+    <div class="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" aria-label="Close lightbox">&times;</button>
+            <img src="" alt="Lightbox Image">
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

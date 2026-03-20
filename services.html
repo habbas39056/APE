@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Arabian Pearl Engineering (PVT) LTD Services - Mechanical Fabrication, Piping, Boiler Works, Turbines, and Surface Treatment">
+    <title>Arabian Pearl Engineering (PVT) LTD | Our Services</title>
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Primary Colors - Burgundy/Magenta */
+            --primary-color: #8B2F5C;
+            --primary-dark: #6B1E3F;
+            --secondary-color: #3D5A80;
+
+            /* Accent Color - Gold */
+            --accent-color: #FBC02D;
+
+            /* Text Colors */
+            --text-dark: #1e293b;
+            --text-light: #ffffff;
+            --text-muted: #64748b;
+
+            /* Background Colors */
+            --bg-light: #f8fafc;
+            --bg-off-white: #f1f5f9;
+
+            /* Border */
+            --border-color: #e2e8f0;
+
+            /* Spacing */
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        footer {
+            margin-bottom: 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        .text-accent {
+            color: var(--accent-color);
+        }
+
+        .text-light {
+            color: var(--text-light);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Layout Utilities */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .section {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        @media (min-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #f59e0b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--primary-color);
+        }
+
+        /* Header & Nav */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        /* Dropdown Menu */
+        .nav-item {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            max-height: 60vh;
+            overflow-y: auto;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 0.5rem;
+            padding: 0.5rem 0;
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            margin-top: 0.5rem;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            max-height: 60vh;
+            overflow-y: auto;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--bg-off-white);
+            color: var(--accent-color);
+            border-left-color: var(--accent-color);
+            padding-left: 1.75rem;
+        }
+
+        /* Simple Page Header */
+        .page-header-simple {
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(30, 41, 59, 0.7)), url('images/fabrication.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            padding: 8rem 0 4rem;
+            text-align: center;
+            margin-top: 110px;
+        }
+
+        .page-header-simple h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-header-simple p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Service Cards Grid Layout */
+        .services-grid-section {
+            padding: var(--spacing-lg) 0;
+            background-color: var(--bg-light);
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid var(--border-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: var(--accent-color);
+        }
+
+        .service-card-img {
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-card-img img {
+            transform: scale(1.1);
+        }
+
+        .service-card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-color);
+            font-weight: 600;
+            gap: 0.5rem;
+        }
+
+        .service-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #A0366C 0%, #8B2F5C 50%, #6B1E3F 100%);
+            color: var(--text-light);
+            padding-top: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            margin-bottom: 0 !important;
+            position: relative;
+        }
+
+        /* Hide any stray elements after footer */
+        footer~* {
+            display: none !important;
+        }
+
+        body>img:last-child {
+            display: none !important;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-md);
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><img src="assets/images/logo.jpeg" alt="APE Logo"
+                    style="height: 85px;"></a>
+            <button class="hamburger" aria-label="Toggle navigation">
+                &#9776;
+            </button>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <div class="nav-item">
+                    <a href="services.html" class="active">Services</a>
+                    <div class="dropdown-menu">
+                        <a href="fabrication.html">Mechanical Fabrication</a>
+                        <a href="piping.html">Industrial Piping</a>
+                        <a href="boiler.html">Boiler Services</a>
+                        <a href="turbines.html">Turbines & Compressors</a>
+                        <a href="coating.html">Surface Treatment</a>
+                        <a href="oil-gas-power-plant.html">Oil, Gas & Power Plant</a>
+                        <a href="manpower-supply.html">Manpower Supply</a>
+                        <a href="engineering-consultancy.html">Engineering Consultancy</a>
+                        <a href="inspection-testing.html">Inspection & Testing</a>
+                        <a href="lube-oil-hydraulic.html">Lube Oil & Hydraulic</a>
+                        <a href="cleaning-services.html">Cleaning Services</a>
+                        <a href="material-equipment-supply.html">Material & Equipment Supply</a>
+                        <a href="manufacturing-mechanical.html">Manufacturing Components</a>
+                        <a href="instrumentation-electrical.html">Instrumentation & Electrical</a>
+                        <a href="civil-construction.html">Civil Construction</a>
+                    </div>
+                </div>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html" class="btn btn-primary">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header-simple">
+        <div class="container">
+            <h1>Our Services</h1>
+            <p style="color: white;">Comprehensive engineering solutions for your industrial needs.</p>
+        </div>
+    </section>
+
+    <!-- Services Grid Layout -->
+    <section class="services-grid-section">
+        <div class="container">
+            <div class="grid grid-3">
+                <!-- 1. Mechanical Fabrication -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20mechanical%20fabrication.jpg.jpeg"
+                            alt="Mechanical Fabrication">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Mechanical Fabrication</h3>
+                        <p>Specialized fabrication services for heavy industrial structures, pressure vessels, and
+                            tanks, ensuring precision and durability for your infrastructure needs.</p>
+                        <a href="fabrication.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 2. Industrial Piping -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20industrial%20piping.jpg.jpeg"
+                            alt="Industrial Piping">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Industrial Piping</h3>
+                        <p>Complete piping network solutions including design, spool fabrication, and installation for
+                            CS, SS, Alloy, and GRP systems.</p>
+                        <a href="piping.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 3. Boiler Services -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20-%20boiler%20services.jpg.jpeg"
+                            alt="Boiler Services">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Boiler Services</h3>
+                        <p>Expert installation, commissioning, and tube replacement for high-pressure industrial
+                            boilers, ensuring safe and efficient steam generation.</p>
+                        <a href="boiler.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 4. Turbines & Compressors -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20-Turbines%20&%20Compressors.jpg.jpeg"
+                            alt="Turbine Maintenance">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Turbines & Compressors</h3>
+                        <p>Major overhauling, rotor balancing, and maintenance services for gas turbines, steam
+                            turbines, and industrial compressors.</p>
+                        <a href="turbines.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 5. Surface Treatment -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services-Sandblasting%20&%20Coating.jpg.jpeg"
+                            alt="Surface Treatment">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Sandblasting & Coating</h3>
+                        <p>Advanced surface preparation and protective coating application to safeguard your assets
+                            against corrosion and environmental wear.</p>
+                        <a href="coating.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 6. Oil, Gas & Power -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20Oil,%20Gas%20&%20Power%20Plant.jpg.jpeg"
+                            alt="Oil Gas & Power">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Oil, Gas & Power Plant</h3>
+                        <p>Comprehensive plant turnaround and maintenance services focused on optimizing efficiency and
+                            ensuring operational safety.</p>
+                        <a href="oil-gas-power-plant.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 7. Manpower Supply -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20Manpower%20Supply.jpg.jpeg"
+                            alt="Manpower Supply">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Manpower Supply</h3>
+                        <p>Deploying qualified technical workforce including certified welders, fitters, and engineers
+                            to support your project timelines.</p>
+                        <a href="manpower-supply.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 8. Engineering Consultancy -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20Engineering%20Consultancy.jpg.jpeg"
+                            alt="Engineering Consultancy">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Engineering Consultancy</h3>
+                        <p>Professional engineering advice, design verification, and project management services to
+                            guide your complex industrial projects.</p>
+                        <a href="engineering-consultancy.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 9. Inspection & Testing -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20Inspection%20&%20Testing.jpg.jpeg"
+                            alt="Inspection Services">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Inspection & Testing</h3>
+                        <p>Rigorous NDT and material testing services to ensure the integrity and compliance of your
+                            equipment and structures.</p>
+                        <a href="inspection-testing.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 10. Lube Oil Systems -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20Lube%20Oil%20&%20Hydraulic.jpg.jpeg"
+                            alt="Lube Oil Systems">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Lube Oil & Hydraulic</h3>
+                        <p>Specialized flushing, cleaning, and maintenance for critical lubrication and hydraulic
+                            systems of rotating equipment.</p>
+                        <a href="lube-oil-hydraulic.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 11. Cleaning Services -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services-%20Cleaning%20Services.jpg.jpeg"
+                            alt="Industrial Cleaning">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Cleaning Services</h3>
+                        <p>Specialized industrial cleaning solutions including hydro jetting, chemical cleaning, and
+                            pipeline pigging services.</p>
+                        <a href="cleaning-services.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 12. Material Supply -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20Material%20&%20Equipment%20Supply.jpg.jpeg"
+                            alt="Material Supply">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Material & Equipment Supply</h3>
+                        <p>Supply of industrial materials, heavy machinery rental, and piping components for your
+                            project needs.</p>
+                        <a href="material-equipment-supply.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 13. Manufacturing -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20Manufacturing%20Components.jpg.jpeg"
+                            alt="Mechanical Manufacturing">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Manufacturing Components</h3>
+                        <p>Precision manufacturing of spare parts, shafts, gears, and custom mechanical components for
+                            industrial machinery.</p>
+                        <a href="manufacturing-mechanical.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 14. Instrumentation -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20Instrumentation%20&%20Electrical.jpg.jpeg"
+                            alt="Instrumentation Services">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Instrumentation & Electrical</h3>
+                        <p>Complete electrical and instrumentation services including panel installation, calibration,
+                            and control system integration.</p>
+                        <a href="instrumentation-electrical.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- 15. Civil Construction -->
+                <div class="service-card fade-up visible">
+                    <div class="service-card-img">
+                        <img src="assets/images/services%20image/services%20-%20Civil%20Construction.jpg.jpeg"
+                            alt="Civil Construction">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Civil Construction</h3>
+                        <p>Industrial civil works, foundations, equipment bases, and infrastructure development for
+                            heavy industrial sites.</p>
+                        <a href="civil-construction.html" class="service-link">View Service <span>→</span></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section container">
+        <h2 class="text-center" style="margin-bottom: 3rem;">Why Choose Arabian Pearl Engineering?</h2>
+        <div class="grid grid-2">
+            <div class="fade-up visible"
+                style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 2.5rem; border-radius: 0.5rem;">
+                <h3 style="color: var(--accent-color); margin-bottom: 1.5rem;">⭐ Our Competitive Advantages</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-color);">✓</span>
+                        <strong>ISO 45001:2018 Certified</strong> - Commitment to safety excellence
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-color);">✓</span>
+                        <strong>500+ Successful Projects</strong> - Proven track record
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-color);">✓</span>
+                        <strong>24/7 Emergency Response</strong> - Always available when you need us
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-color);">✓</span>
+                        <strong>Certified Workforce</strong> - ASME, AWS, NACE qualified technicians
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-color);">✓</span>
+                        <strong>State-of-the-Art Equipment</strong> - Latest technology & tools
+                    </li>
+                    <li style="padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-color);">✓</span>
+                        <strong>Competitive Pricing</strong> - Best value without compromising quality
+                    </li>
+                </ul>
+            </div>
+            <div class="fade-up visible"
+                style="background: var(--bg-off-white); padding: 2.5rem; border-radius: 0.5rem; border-left: 5px solid var(--accent-color);">
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">💬 Request a Quote</h3>
+                <p style="margin-bottom: 1.5rem; line-height: 1.8;">Get in touch with our technical team to discuss your
+                    project requirements. We provide free consultations and competitive quotations within 48 hours.</p>
+                <div style="margin-bottom: 1rem;">
+                    <strong style="color: var(--primary-color);">📧 Email:</strong> info@ape.org.pk,
+                    anas.raza@ape.org.pk
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong style="color: var(--primary-color);">📞 Phone:</strong> +92 705 2275729
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <strong style="color: var(--primary-color);">📍 Location:</strong> Kawish Crown Plaza,
+                    Shahrah-e-Faisal, Karachi
+                </div>
+                <a href="contact.html" class="btn btn-primary"
+                    style="width: 100%; text-align: center; display: block; padding: 1rem;">
+                    Get Free Consultation →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="text-accent">ARABIAN PEARL</h3>
+                    <p>Engineering (PVT) LTD</p>
+                    <p style="margin-top: 1rem; color: var(--text-muted);">
+                        Kawish Crown Plaza, Shahrah-e-Faisal<br>
+                        Karachi, Pakistan
+                    </p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li>Phone: +966 539138437, +92 3172129033</li>
+                        <li>Email: info@ape.org.pk, anas.raza@ape.org.pk</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Downloads</h4>
+                    <a href="assets/documents/Company Profile compressed.pdf" class="btn btn-secondary"
+                        style="font-size: 0.8rem;" download>Download Profile (PDF)</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Arabian Pearl Engineering (PVT) LTD. All Rights Reserved. Website Development by
+                YoursTechHub
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

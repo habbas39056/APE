@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Steam Turbine Repair Project - Precision maintenance and part replacement for high-speed industrial turbines.">
+    <title>Steam Turbine Repair | Arabian Pearl Engineering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        :root {
+            --primary-color: #8B2F5C;
+            --primary-dark: #6B1E3F;
+            --secondary-color: #3D5A80;
+            --accent-color: #FBC02D;
+            --text-dark: #1e293b;
+            --text-light: #ffffff;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --bg-off-white: #f1f5f9;
+            --border-color: #e2e8f0;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --transition-fast: 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        /* Dropdown Menu */
+        .nav-item {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            max-height: 60vh;
+            overflow-y: auto;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 0.5rem;
+            padding: 0.5rem 0;
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            margin-top: 0.5rem;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            max-height: 60vh;
+            overflow-y: auto;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--bg-off-white);
+            color: var(--accent-color);
+            border-left-color: var(--accent-color);
+            padding-left: 1.75rem;
+        }
+
+        /* Project Hero */
+        .project-hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.8)), url('images/turbine.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            padding: 10rem 0 6rem;
+            text-align: center;
+            margin-top: 110px;
+        }
+
+        .project-category {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .project-hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        /* Project Details */
+        .project-details {
+            padding: 5rem 0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+        }
+
+        @media (max-width: 992px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .detail-item h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item p {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .project-meta-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            border-top: 5px solid var(--primary-color);
+            position: sticky;
+            top: 120px;
+        }
+
+        .meta-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .meta-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .meta-label {
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-value {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        /* Gallery */
+        .project-gallery {
+            margin-top: 4rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Call to Action */
+        .cta-section {
+            background: var(--primary-color);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            font-weight: 700;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background: #f59e0b;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #A0366C 0%, #8B2F5C 50%, #6B1E3F 100%);
+            color: var(--text-light);
+            padding-top: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-md);
+            color: var(--text-muted);
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><img src="assets/images/logo.jpeg" alt="APE Logo"
+                    style="height: 85px;"></a>
+            <button class="hamburger" aria-label="Toggle navigation">
+                &#9776;
+            </button>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <div class="nav-item">
+                    <a href="services.html">Services</a>
+                    <div class="dropdown-menu">
+                        <a href="fabrication.html">Mechanical Fabrication</a>
+                        <a href="piping.html">Industrial Piping</a>
+                        <a href="boiler.html">Boiler Services</a>
+                        <a href="turbines.html">Turbines & Compressors</a>
+                        <a href="coating.html">Surface Treatment</a>
+                        <a href="oil-gas-power-plant.html">Oil, Gas & Power Plant</a>
+                        <a href="manpower-supply.html">Manpower Supply</a>
+                        <a href="engineering-consultancy.html">Engineering Consultancy</a>
+                        <a href="inspection-testing.html">Inspection & Testing</a>
+                        <a href="lube-oil-hydraulic.html">Lube Oil & Hydraulic</a>
+                        <a href="cleaning-services.html">Cleaning Services</a>
+                        <a href="material-equipment-supply.html">Material & Equipment Supply</a>
+                        <a href="manufacturing-mechanical.html">Manufacturing Components</a>
+                        <a href="instrumentation-electrical.html">Instrumentation & Electrical</a>
+                        <a href="civil-construction.html">Civil Construction</a>
+                    </div>
+                </div>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="contact.html" class="btn btn-primary" style="padding: 0.5rem 1rem;">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="project-hero">
+        <div class="container">
+            <span class="project-category">Turbines & Compressors</span>
+            <h1>Steam Turbine Repair</h1>
+            <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Specialized on-site repair and balancing for
+                a high-speed industrial steam turbine unit.</p>
+        </div>
+    </section>
+
+    <section class="project-details container">
+        <div class="details-grid">
+            <div class="detail-item">
+                <h2>Project Overview</h2>
+                <p>Arabian Pearl Engineering was called for an emergency repair on a critical steam turbine following an
+                    unexpected vibration excursion. Our mobile engineering team arrived on-site within hours to conduct
+                    a preliminary vibration analysis and borescope inspection.</p>
+                <p>The repair involved the selective replacement of damaged turbine blades and the high-speed dynamic
+                    balancing of the rotor assembly. Our specialized technicians also refurbished the governor system
+                    and replaced the high-pressure steam seals, restoring the unit to peak operational capacity.</p>
+
+                <h2 style="margin-top: 3rem;">Scope of Work</h2>
+                <ul style="margin-bottom: 2rem; padding-left: 1.5rem; list-style-type: disc;">
+                    <li style="margin-bottom: 0.5rem;">Emergency vibration analysis and root cause identification.</li>
+                    <li style="margin-bottom: 0.5rem;">Selective turbine blade replacement and shroud repair.</li>
+                    <li style="margin-bottom: 0.5rem;">Dynamic balancing of the rotor to ISO 1940-1 standards.</li>
+                    <li style="margin-bottom: 0.5rem;">Replacement of carbon and labyrinth seals.</li>
+                    <li style="margin-bottom: 0.5rem;">Cleaning and calibration of the electronic governor system.</li>
+                    <li style="margin-bottom: 0.5rem;">Successful trial run and vibration level verification.</li>
+                </ul>
+
+                <div class="project-gallery">
+                    <h2>Project Gallery</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <img src="assets/images/Services%20image/Asset%2021.png" alt="Turbine Detail">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/images/Services%20image/Asset%2017.png" alt="Rotor Assembly">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/images/Services%20image/Asset%2018.png" alt="Repair Work">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/images/Services%20image/Asset%2019.png" alt="Precision Tools">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="project-meta-box">
+                    <div class="meta-item">
+                        <span class="meta-label">Client</span>
+                        <span class="meta-value">Industrial Energy Gen</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Location</span>
+                        <span class="meta-value">Sialkot, Punjab</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        <span class="meta-value">Rotating Equipment</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Year</span>
+                        <span class="meta-value">2024</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Status</span>
+                        <span class="meta-value">Operational (24/7)</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Scope</span>
+                        <span class="meta-value">Emergency Repair</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Facing turbine vibrations?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Our rotating equipment specialists are available for 24/7 emergency support and diagnostics.</p>
+            <a href="contact.html" class="btn">Get in Touch</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="text-accent">ARABIAN PEARL</h3>
+                    <p>Engineering (PVT) LTD</p>
+                    <p style="margin-top: 1rem; color: var(--text-muted);">
+                        Kawish Crown Plaza, Shahrah-e-Faisal<br>
+                        Karachi, Pakistan
+                    </p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li>Phone: +966 539138437, +92 3172129033</li>
+                        <li>Email: info@ape.org.pk, anas.raza@ape.org.pk</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Downloads</h4>
+                    <a href="assets/documents/Company Profile compressed.pdf" class="btn btn-secondary"
+                        style="font-size: 0.8rem;" download>Download Profile (PDF)</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Arabian Pearl Engineering (PVT) LTD. All Rights Reserved. Website Development by YoursTechHub
+            </div>
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

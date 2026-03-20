@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Provision of skilled, certified, and experienced technical workforce for industrial projects.">
+    <title>Manpower Supply | Arabian Pearl Engineering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        :root {
+            --primary-color: #8B2F5C;
+            --primary-dark: #6B1E3F;
+            --secondary-color: #3D5A80;
+            --accent-color: #FBC02D;
+            --text-dark: #1e293b;
+            --text-light: #ffffff;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --bg-off-white: #f1f5f9;
+            --border-color: #e2e8f0;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --transition-fast: 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        .text-accent {
+            color: var(--accent-color);
+        }
+
+        .text-primary {
+            color: var(--primary-color);
+        }
+
+        /* Layout */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .grid-sidebar {
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 1024px) {
+            .grid-sidebar {
+                grid-template-columns: 3fr 1fr;
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #f59e0b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--primary-color);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        /* Dropdown Menu */
+        .nav-item {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            max-height: 60vh;
+            overflow-y: auto;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 0.5rem;
+            padding: 0.5rem 0;
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            margin-top: 0.5rem;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            max-height: 60vh;
+            overflow-y: auto;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--bg-off-white);
+            color: var(--accent-color);
+            border-left-color: var(--accent-color);
+            padding-left: 1.75rem;
+        }
+
+        /* Page Header */
+        .page-header-simple {
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(30, 41, 59, 0.7)), url('assets/images/Services%20image/manpower_hero.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            padding: 8rem 0 4rem;
+            text-align: center;
+            margin-top: 110px;
+        }
+
+        /* Content */
+        .content-section {
+            padding: 4rem 0;
+        }
+
+        .service-detail p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-list {
+            margin: 2rem 0;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .specs-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        /* Sidebar */
+        .sidebar-widget {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-nav li {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-nav li:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            color: var(--primary-color);
+            padding-left: 0.5rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            transition: transform 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Related Areas of Operation Section */
+        .related-areas-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+            padding: 4rem 0;
+            margin-top: 4rem;
+        }
+
+        .areas-title {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .areas-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #661e54;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .areas-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            color: #0d0e0f;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .area-card {
+            background: #fff;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .area-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .area-card-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .area-card-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .area-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .area-card:hover .area-card-image img {
+            transform: scale(1.15);
+        }
+
+        .area-card-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .area-card:hover .area-card-image::after {
+            opacity: 1;
+        }
+
+        .area-card-title {
+            padding: 1.5rem 1.5rem 0.75rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .area-card-title h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #3d5a80;
+            margin: 0;
+            transition: color 0.3s ease;
+        }
+
+        .area-card:hover .area-card-title h3 {
+            color: #8B2F5C;
+        }
+
+        .area-card-description {
+            padding: 0 1.5rem 1.5rem;
+            text-align: center;
+            flex: 1;
+        }
+
+        .area-card-description p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .area-card-title::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #3d5a80;
+            transition: all 0.4s ease;
+        }
+
+        .area-card:hover .area-card-title::before {
+            width: 100%;
+            background: linear-gradient(90deg, #8B2F5C 0%, #3d5a80 100%);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #A0366C 0%, #8B2F5C 50%, #6B1E3F 100%);
+            color: var(--text-light);
+            padding-top: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-md);
+            color: var(--text-muted);
+            margin-top: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .areas-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .areas-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .areas-title h2 {
+                font-size: 2rem;
+            }
+
+            .area-card-image {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .area-card-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><img src="assets/images/logo.jpeg" alt="APE Logo"
+                    style="height: 85px;"></a>
+            <button class="hamburger" aria-label="Toggle navigation">
+                &#9776;
+            </button>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <div class="nav-item">
+                    <a href="services.html" class="active">Services</a>
+                    <div class="dropdown-menu">
+                        <a href="fabrication.html">Mechanical Fabrication</a>
+                        <a href="piping.html">Industrial Piping</a>
+                        <a href="boiler.html">Boiler Services</a>
+                        <a href="turbines.html">Turbines & Compressors</a>
+                        <a href="coating.html">Surface Treatment</a>
+                        <a href="oil-gas-power-plant.html">Oil, Gas & Power Plant</a>
+                        <a href="manpower-supply.html">Manpower Supply</a>
+                        <a href="engineering-consultancy.html">Engineering Consultancy</a>
+                        <a href="inspection-testing.html">Inspection & Testing</a>
+                        <a href="lube-oil-hydraulic.html">Lube Oil & Hydraulic</a>
+                        <a href="cleaning-services.html">Cleaning Services</a>
+                        <a href="material-equipment-supply.html">Material & Equipment Supply</a>
+                        <a href="manufacturing-mechanical.html">Manufacturing Components</a>
+                        <a href="instrumentation-electrical.html">Instrumentation & Electrical</a>
+                        <a href="civil-construction.html">Civil Construction</a>
+                    </div>
+                </div>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html" class="btn btn-primary">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header-simple">
+        <div class="container">
+            <h1>Manpower Supply</h1>
+            <p>Qualified technical workforce for your industrial projects.</p>
+        </div>
+    </section>
+
+    <section class="content-section container">
+        <div class="grid grid-sidebar">
+            <!-- Main Content -->
+            <div class="service-detail">
+                <h2>Manpower Supply</h2>
+                <p>We adhere to the highest standards of recruitment to supply qualified personnel for your projects.
+                    Our workforce includes certified welders, fitters, riggers, safety officers, and engineers who are
+                    vetted for their distinct skills and safety consciousness.</p>
+                <div class="gallery-grid">
+                    <img src="assets/images/Services%20image/manpower_hero.png" alt="Manpower Supply">
+                    <img src="assets/images/services%20image/services%20-%20Manpower%20Supply1.jpg.jpeg"
+                        alt="Skilled Staff">
+                    <img src="assets/images/services%20image/services%20-%20Manpower%20Supply.jpg.jpeg"
+                        alt="Technical Staff">
+                    <img src="assets/images/services%20image/services%20-%20Manpower%20Supply1.jpg.jpeg"
+                        alt="Project Team">
+                </div>
+
+                <h3 style="margin-top: 3rem; color: var(--primary-color);">Core Capabilities</h3>
+                <ul class="feature-list">
+                    <li><strong>Skilled Labour Supply:</strong> Welders (6G/6GR), Fabricators, Fitters.</li>
+                    <li><strong>Technical Staffing:</strong> Supervisors, QA/QC Inspectors, HSE Officers.</li>
+                    <li><strong>Project Management Teams:</strong> Engineers and Project Managers.</li>
+                    <li><strong>Short & Long-term Deputation:</strong> Flexible staffing solutions to meet project
+                        peaks.</li>
+                </ul>
+
+                <h3 style="margin-top: 3rem; color: var(--primary-color);">Trades Available</h3>
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1rem;">
+                    <div>
+                        <h4 style="font-size: 1.1rem;">Certified Welders</h4>
+                        <p style="font-size: 0.95rem;">TIG, MIG, ARC welders certified to ASME Section IX.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.1rem;">Pipe Fitters & Fabricators</h4>
+                        <p style="font-size: 0.95rem;">Experienced in reading isometrics and complex assembly.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.1rem;">Rigging Crew</h4>
+                        <p style="font-size: 0.95rem;">Certified riggers and signalmen for heavy lifting.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.1rem;">E&I Technicians</h4>
+                        <p style="font-size: 0.95rem;">Skilled electricians and instrument technicians.</p>
+                    </div>
+                </div>
+
+                <div class="specs-box">
+                    <h3 style="margin-bottom: 1rem;">Technical Specifications</h3>
+                    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div><strong>Monthly Capacity:</strong><br>500+ Tons</div>
+                        <div><strong>Max Plate Thickness:</strong><br>100mm Rolling</div>
+                        <div><strong>Workshop Area:</strong><br>15,000 sq ft</div>
+                        <div><strong>Crane Capacity:</strong><br>Up to 50 Tons Overhead</div>
+                        <div><strong>Certifications:</strong><br>ASME U, S, R Stamps</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside>
+                <div class="sidebar-widget">
+                    <h4 style="margin-bottom: 1rem; color: var(--primary-color);">Our Services</h4>
+                    <ul class="sidebar-nav">
+                        <li><a href="fabrication.html">Mechanical Fabrication</a></li>
+                        <li><a href="piping.html">Piping Systems</a></li>
+                        <li><a href="boiler.html">Boiler Services</a></li>
+                        <li><a href="turbines.html">Turbines & Compressors</a></li>
+                        <li><a href="coating.html">Surface Treatment</a></li>
+                        <li><a href="oil-gas-power-plant.html">Oil, Gas & Power Plant</a></li>
+                        <li><a href="manpower-supply.html" class="active">Manpower Supply</a></li>
+                        <li><a href="engineering-consultancy.html">Engineering Consultancy</a></li>
+                        <li><a href="inspection-testing.html">Inspection & Testing</a></li>
+                        <li><a href="lube-oil-hydraulic.html">Lube Oil & Hydraulic</a></li>
+                        <li><a href="cleaning-services.html">Cleaning Services</a></li>
+                        <li><a href="material-equipment-supply.html">Material & Equipment Supply</a></li>
+                        <li><a href="manufacturing-mechanical.html">Manufacturing Components</a></li>
+                        <li><a href="instrumentation-electrical.html">Instrumentation & Electrical</a></li>
+                        <li><a href="civil-construction.html">Civil Construction</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget" style="background: var(--primary-color); color: white;">
+                    <h4 style="margin-bottom: 1rem; color: var(--accent-color);">Need a Quote?</h4>
+                    <p style="margin-bottom: 1.5rem; font-size: 0.9rem;">Contact our engineering team for a detailed
+                        consultation and cost estimation.</p>
+                    <a href="contact.html" class="btn btn-primary" style="width: 100%; text-align: center;">Contact
+                        Us</a>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h4 style="margin-bottom: 1rem; color: var(--primary-color);">Downloads</h4>
+                    <a href="assets/documents/Company Profile compressed.pdf"
+                        style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-dark); font-size: 0.9rem;"
+                        download>
+                        <span style="font-size: 1.5rem;">📄</span> Company Profile
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Areas of Operation Section -->
+    <section id="areas-of-operation" class="related-areas-section">
+        <div class="container">
+            <div class="areas-title">
+                <h2>AREAS OF OPERATION</h2>
+            </div>
+            <p class="areas-subtitle">Our core fabrication expertise covers the most critical components of modern
+                industrial infrastructure.</p>
+
+            <div class="areas-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                <!-- Operation 1 -->
+                <div id="structural-fabrication" class="area-card">
+                    <div class="area-card-content">
+                        <div class="area-card-image">
+                            <img src="images\Gemini_Generated_Image_2rtcd2rtcd2rtcd2.png" alt="Certified Welders">
+                        </div>
+                        <div class="area-card-title">
+                            <h3>Heavy Structural Fabrication</h3>
+                        </div>
+                        <div class="area-card-description">
+                            <p>Design and fabrication of complex steel frameworks, pipe racks, and industrial platforms.
+                                We ensure millimetre-precision and compliance with AISC and AWS standards for maximum
+                                structural integrity.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operation 2 -->
+                <div id="pressure-vessel" class="area-card">
+                    <div class="area-card-content">
+                        <div class="area-card-image">
+                            <img src="assets\images\services image\Gemini_Generated_Image_w6kp3uw6kp3uw6kp.png"
+                                alt="Pipe Fitters & Fabricators">
+                        </div>
+                        <div class="area-card-title">
+                            <h3>Pressure Vessel & Process Equipment</h3>
+                        </div>
+                        <div class="area-card-description">
+                            <p>ASME code-compliant manufacturing of high-pressure vessels, process columns, and heat
+                                exchangers. Every unit undergoes rigorous NDT and hydrostatic testing to ensure
+                                zero-leak reliability.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operation 3 -->
+                <div id="storage-tank" class="area-card">
+                    <div class="area-card-content">
+                        <div class="area-card-image">
+                            <img src="images\Gemini_Generated_Image_ywlj9jywlj9jywlj.png" alt="Rigging Crew">
+                        </div>
+                        <div class="area-card-title">
+                            <h3>API Storage Tank Erection</h3>
+                        </div>
+                        <div class="area-card-description">
+                            <p>Specialized fabrication and on-site erection of large-diameter storage tanks according to
+                                API 650 and API 620 standards. Serving the oil & gas and chemical sectors with durable
+                                storage solutions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operation 4 -->
+                <div id="modular-skid" class="area-card">
+                    <div class="area-card-content">
+                        <div class="area-card-image">
+                            <img src="images\Gemini_Generated_Image_phglsdphglsdphgl.png" alt="E&I Technicians">
+                        </div>
+                        <div class="area-card-title">
+                            <h3>Modular Skid & Package Units</h3>
+                        </div>
+                        <div class="area-card-description">
+                            <p>Off-site fabrication of pre-assembled modular skids, including fuel gas systems, metering
+                                stations, and chemical injection units, significantly reducing site installation time
+                                and costs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">
+                    Need custom fabrication solutions for your upcoming project?
+                </p>
+                <a href="contact.html" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                    Request Technical Consultation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="text-accent">ARABIAN PEARL</h3>
+                    <p>Engineering (PVT) LTD</p>
+                    <p style="margin-top: 1rem; color: var(--text-muted);">
+                        Kawish Crown Plaza, Shahrah-e-Faisal<br>
+                        Karachi, Pakistan
+                    </p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li>Phone: +966 539138437, +92 3172129033</li>
+                        <li>Email: info@ape.org.pk, anas.raza@ape.org.pk</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Downloads</h4>
+                    <a href="assets/documents/Company Profile compressed.pdf" class="btn btn-secondary"
+                        style="font-size: 0.8rem;" download>Download Profile (PDF)</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Arabian Pearl Engineering (PVT) LTD. All Rights Reserved. Website Development by
+                YoursTechHub
+            </div>
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
